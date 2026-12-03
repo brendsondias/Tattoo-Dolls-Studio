@@ -873,7 +873,7 @@ address { font-style: normal; color: var(--cinza); font-size: 15px; margin-botto
 @media (max-width: 1000px) {
   .topo__nav { display: none; }
   .topo__burger { display: block; }
-  .topo__cta { margin-left: auto; }
+  .topo__acoes { margin-left: auto; }
   .equipe__grid { grid-template-columns: 1fr; }
   .pessoa { display: grid; grid-template-columns: 200px 1fr; align-items: center; padding: 16px; }
   .pessoa__foto { aspect-ratio: 1; }
@@ -1059,3 +1059,38 @@ address { font-style: normal; color: var(--cinza); font-size: 15px; margin-botto
 /* brasas subindo pela página */
 .particulas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; mix-blend-mode: screen; }
 @media (prefers-reduced-motion: reduce) { .particulas { display: none; } }
+
+/* Instagram no topo */
+.topo__acoes { display: flex; align-items: center; gap: 8px; flex: none; }
+.topo__insta {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(236,232,225,.08); color: var(--osso);
+  transition: background .25s, color .25s, transform .3s var(--ease);
+}
+.topo__insta:hover { background: var(--osso); color: var(--preto); transform: rotate(-8deg) scale(1.06); }
+.menu-mobile a.menu-mobile__insta {
+  margin-top: 18px; border-bottom: 0; font-family: var(--f-mono); font-size: 15px; font-weight: 500;
+  text-transform: none; align-items: center; gap: 10px; color: var(--osso-suave);
+}
+
+/* mapa no balão "Vem pra cá" */
+.sobre__mapa {
+  position: relative; display: block; margin-top: 16px; height: 170px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--linha); background: #1a1a1a;
+}
+.sobre__mapa iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none;
+  filter: invert(.92) hue-rotate(180deg) grayscale(.35) contrast(.95);
+  transition: filter .4s, transform .6s var(--ease);
+}
+.sobre__mapa:hover iframe { filter: invert(.92) hue-rotate(180deg) grayscale(0) contrast(1); transform: scale(1.04); }
+.sobre__mapa-selo {
+  position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(10,10,10,.82); font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em; color: var(--osso);
+}
+.sobre__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sobre__links .botao { flex: 1 1 0; width: auto; min-width: 0; justify-content: center; padding: 11px 16px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .sobre__mapa { height: 140px; }
+
+}
