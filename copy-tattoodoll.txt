@@ -1,0 +1,168 @@
+COPY DA LANDING PAGE - TATTOODOLL STUDIO
+Estrutura e tom baseados na página do Ciro Luiz Tattoo. Dados tirados do site do estúdio e do informaçoes.txt.
+Itens marcados com [CONFIRMAR] ainda precisam ser confirmados com o estúdio.
+
+==================================================
+MENU
+==================================================
+Estilos · Dúvidas · Artistas · Avaliações · Orçamento
+Botão: Orçar tattoo
+
+==================================================
+1. HERO
+==================================================
+Linha de cima: Tatuagem, Piercing & Sobrancelha · Jardim América, Goiânia
+
+Título: Sua história em forma de arte, na sua pele.
+
+Subtítulo: Arte autoral, realismo e cor de outro nível, num estúdio privado e geek onde todo mundo é bem-vindo.
+
+Botões: Orçar minha tattoo | Ver portfólio (link para @tattoodollstudio)
+
+Números:
+- 5,0 no Google em 303 avaliações
+- 10 anos de tatuagem e piercing
+- 13 prêmios em convenções
+
+Faixa rolando: Realismo preto e cinza · Colorida · Geek & Anime · Comics · Body piercing · Design de sobrancelha
+
+==================================================
+2. ESTILOS
+==================================================
+Título: O que a gente faz de melhor
+
+01 Realismo preto e cinza
+Retratos e cenas com profundidade de foto, sombra por sombra.
+
+02 Colorida
+Cor viva, saturada e que continua bonita depois de cicatrizada.
+
+03 Geek & Anime
+Seu personagem, seu jogo, sua saga. Desenhado por quem também é fã.
+
+04 Body piercing
+Perfuração com técnica premiada e joia escolhida com você.
+
+Legenda da imagem: Arte da equipe TattooDoll
+
+==================================================
+3. DÚVIDAS
+==================================================
+Título: Ainda na dúvida?
+Subtítulo: Vira o card. A gente responde.
+Dica no card: Toque para ver
+
+Card 1 - "Não tenho o desenho pronto."
+Tranquilo. Manda a ideia, o print do personagem ou uma referência. A arte é criada junto com você.
+
+Card 2 - "E se não ficar bom em mim?"
+Teste antes. A gente aplica o decalque na pele e só começa quando você aprovar. [CONFIRMAR se fazem o teste com decalque]
+
+Card 3 - "Tenho medo de infeccionar."
+Pode ficar tranquilo. Material descartável, biossegurança e tudo dentro das normas da Vigilância Sanitária.
+
+Card 4 - "Tenho receio de não me sentir à vontade."
+Aqui é sua casa. Estúdio privado, comandado por duas mulheres, inclusivo e LGBTQ+ friendly.
+
+Card 5 - "É minha primeira tattoo."
+Relaxa. Cada etapa é explicada e a gente acompanha sua cicatrização pelo WhatsApp.
+
+==================================================
+4. ARTISTAS
+==================================================
+Título: Quem vai cuidar de você
+
+Tainara Fidelis - Tatuadora
+Especialista em realismo preto e cinza. Paciência e detalhe para quem chega ansioso na primeira tattoo.
+Botões: @tainarafidelistattoo | WhatsApp
+
+Francianny Reis - Tatuadora
+8 anos de cor, comics e animes. Premiada 12 vezes em convenções de alto nível.
+Botões: @franciannyreis | WhatsApp
+
+Jessy Fidelis - Body piercer e designer de sobrancelha
+Mais de 10 anos de perfuração com técnica e leveza. 1º lugar em Melhor Procedimento de Piercing no Goiás Tattoo Festival 2022.
+Botões: @jessy_tattoodoll | Agendar piercing
+
+==================================================
+5. AVALIAÇÕES
+==================================================
+Título: Quem faz a primeira, volta.
+Nota: 5,0 em 303 avaliações no Google
+
+[CONFIRMAR: os textos abaixo são resumos. Na página, use o trecho original de cada avaliação do Google.]
+
+Marcus V. - primeira tattoo, com a Francianny
+Atendimento atencioso desde o WhatsApp, muita paciência e acolhimento.
+
+Thalyta F. - primeira tattoo, com a Tainara
+Chegou ansiosa e saiu segura. Teve acompanhamento no pós e uma cicatrização tranquila.
+
+Rhayane S.
+"Desde o primeiro contato até a finalização... as meninas são incríveis e o trabalho é impecável."
+
+Richard
+Equipe preparada, que transforma a sua ideia na tatuagem que você imaginou.
+
+Geovane
+Desenhos incríveis, traços perfeitos e limpeza impecável.
+
+==================================================
+6. ORÇAMENTO
+==================================================
+Título: Monte seu pedido em 3 toques
+Texto: Escolha as opções, confira a mensagem e envie no WhatsApp. Sem compromisso.
+
+1. Estilo: Realismo preto e cinza · Colorida · Geek & Anime · Ainda não sei
+2. Local do corpo: Braço · Antebraço · Perna · Costas · Costela · Mão · Outro
+3. Tamanho: Pequena (até 7 cm) · Média (8 a 15 cm) · Grande (15 cm ou mais)
+
+Mensagem pronta: "Olá, TattooDoll! Quero orçar uma tattoo."
+Botão: Enviar no WhatsApp
+Texto de apoio: Tem o print do personagem salvo no celular? Manda junto na conversa.
+
+==================================================
+7. PERGUNTAS RÁPIDAS
+==================================================
+Título: Antes de marcar
+
+Quanto custa uma tatuagem?
+Depende do tamanho, do estilo e do local do corpo. O orçamento pelo WhatsApp é rápido e sem compromisso.
+
+Vocês parcelam?
+[CONFIRMAR formas de pagamento, ex.: Pix, dinheiro ou cartão parcelado]
+
+Faço piercing no mesmo lugar?
+Sim, com a Jessy, no mesmo estúdio. E ainda dá para fazer a sobrancelha.
+
+Preciso levar o desenho?
+Não. Uma ideia já basta, a arte é criada com você.
+
+Vocês tatuam personagens de anime, jogo e HQ?
+É a nossa especialidade. Fala qual é o seu.
+
+Preciso agendar?
+Sim. O estúdio é privado e atende só com hora marcada.
+
+O estúdio é um lugar seguro para mim?
+Sim. Somos um espaço inclusivo, onde todas as identidades de gênero e orientações sexuais são bem-vindas.
+
+==================================================
+8. HORÁRIO, ENDEREÇO E CONTATO
+==================================================
+Horário
+Terça a sábado: 13h30 às 18h30
+Domingo e segunda: fechado
+
+Endereço
+R. C-30, Qd 33, Lt 19, Sala 5, Jardim América, Goiânia - GO, 74265-200
+Botão: Abrir no Maps -> https://maps.app.goo.gl/dxoqon29VfqADGGv6
+
+Contato
+Tatuagem (WhatsApp): (62) 99175-7945
+Piercing (WhatsApp): (62) 8219-8250
+Instagram: @tattoodollstudio
+
+Rodapé: © 2026 TattooDoll Studio · Voltar ao topo ↑
+
+Botão flutuante do WhatsApp, mensagem pronta: "Olá! Vim pelo site da TattooDoll."

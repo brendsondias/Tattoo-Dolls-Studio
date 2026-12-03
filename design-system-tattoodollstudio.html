@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>tattoodollstudio · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   tattoodollstudio — tokens extraídos de ciro-luiz-tattoo-gules.vercel.app
+   ========================================================= */
+:root {
+  /* COLORS — base */
+  --color-bg: #0a0a0a;            /* --preto */
+  --color-surface: #131313;       /* --carvao */
+  --color-surface-2: #1b1b1b;     /* --carvao-2 */
+  --color-text: #ece8e1;          /* --osso */
+  --color-text-muted: #a39e96;    /* --cinza */
+  --color-text-soft: #d6d1c9;
+  --color-accent: #ff3b2e;        /* --vermelho */
+  --color-on-accent: #0a0a0a;
+
+  /* COLORS — linhas e véus */
+  --color-border: rgba(236, 232, 225, 0.12);        /* --linha */
+  --color-border-strong: rgba(236, 232, 225, 0.28); /* --linha-forte */
+  --color-hover-fill: rgba(236, 232, 225, 0.08);
+  --color-glass: rgba(10, 10, 10, 0.55);
+  --color-glass-card: rgba(20, 20, 20, 0.75);
+  --color-accent-soft: rgba(255, 59, 46, 0.14);
+  --color-accent-border: rgba(255, 59, 46, 0.5);
+
+  /* TYPOGRAPHY */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-text: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-hero: clamp(58px, 11vw, 168px);
+  --fs-h2: clamp(44px, 7vw, 96px);
+  --fs-h3: 48px;
+  --fs-stat: clamp(30px, 4vw, 48px);
+  --fs-card: 32px;
+  --fs-lead: 20px;
+  --fs-body: 17px;
+  --fs-sm: 15px;
+  --fs-xs: 13px;
+  --fs-label: 12px;
+  --fs-micro: 11px;
+  --lh-display: 0.88;
+  --lh-body: 1.45;
+  --ls-label: 0.12em;
+  --ls-hero: -0.01em;
+
+  /* SPACING — base 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-section: clamp(90px, 12vw, 150px);
+  --container: 1280px;
+
+  /* RADIUS */
+  --radius-xs: 2px;
+  --radius-md: 16px;
+  --radius-lg: 22px;   /* --raio */
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* SHADOWS */
+  --shadow-cta: 0 14px 34px -12px rgba(255, 59, 46, 0.65);
+  --shadow-cta-hover: 0 18px 44px -10px rgba(255, 59, 46, 0.85);
+  --shadow-float: 0 14px 30px -10px rgba(255, 59, 46, 0.6);
+  --shadow-glow: 0 0 10px #ff3b2e;
+
+  /* MOTION */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: .2s;
+  --dur-base: .4s;
+  --dur-slow: .8s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* grão, como no site */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--color-accent); color: var(--color-bg); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- TOPO (pílula de vidro) ---------- */
+.topo {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 200;
+  width: min(100% - 24px, 1100px);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 8px 8px 8px 18px; border-radius: var(--radius-pill);
+  background: var(--color-glass); border: 1px solid var(--color-border);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.marca { font-family: var(--font-display); font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+.marca b { color: var(--color-accent); }
+.topo__nav { display: flex; gap: 4px; }
+.topo__nav a { font-size: 14px; color: var(--color-text-muted); padding: 8px 14px; border-radius: var(--radius-pill); transition: color var(--dur-fast), background var(--dur-fast); }
+.topo__nav a:hover, .topo__nav a.atual { color: var(--color-text); background: var(--color-hover-fill); }
+.topo__cta { font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); }
+
+/* ---------- LAYOUT ---------- */
+.wrap { width: min(100% - 40px, var(--container)); margin-inline: auto; display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
+.lateral { position: sticky; top: 100px; align-self: start; padding-top: 40px; }
+.lateral ol { list-style: none; border-top: 1px solid var(--color-border); }
+.lateral li { border-bottom: 1px solid var(--color-border); }
+.lateral a { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; color: var(--color-text-muted); font-size: 15px; transition: color var(--dur-fast); }
+.lateral a span { font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); }
+.lateral a:hover, .lateral a.atual { color: var(--color-text); }
+main { min-width: 0; }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 180px 0 90px;
+  background:
+    radial-gradient(600px 400px at 80% 30%, rgba(255, 110, 60, .22), transparent 70%),
+    radial-gradient(400px 300px at 70% 60%, rgba(255, 59, 46, .12), transparent 70%),
+    linear-gradient(90deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,.25) 50%, transparent 75%),
+    var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.hero .inner { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 22px; }
+.ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); box-shadow: var(--shadow-glow); animation: pulsar 1.8s ease-in-out infinite; }
+@keyframes pulsar { 50% { opacity: .35; } }
+.hero h1 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(58px, 10vw, 150px); line-height: .86; letter-spacing: var(--ls-hero); }
+.hero h1 .l { display: block; }
+.vermelho { color: var(--color-accent); }
+.vazado { color: transparent; -webkit-text-stroke: 2px var(--color-text); }
+.hero p.sub { max-width: 520px; margin-top: 26px; font-size: var(--fs-lead); color: var(--color-text-soft); }
+.hero__acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.numeros { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px; border-top: 1px solid var(--color-border); }
+.numeros li { padding: 20px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.numeros li + li { padding-left: 24px; border-left: 1px solid var(--color-border); }
+.numeros strong { font-family: var(--font-display); font-size: var(--fs-stat); font-weight: 800; line-height: 1; }
+.numeros span { font-size: 14px; color: var(--color-text-muted); }
+
+/* ---------- FAIXA (accent strip / marquee) ---------- */
+.faixa { overflow: hidden; background: var(--color-accent); color: var(--color-on-accent); transform: rotate(-1.5deg); margin: 18px -10px; position: relative; z-index: 3; }
+.faixa__trilha { display: flex; width: max-content; align-items: center; gap: 28px; padding: 14px 0; animation: faixa 26s linear infinite; }
+.faixa span { font-family: var(--font-display); font-weight: 900; font-size: 30px; text-transform: uppercase; white-space: nowrap; }
+.faixa i { width: 12px; height: 12px; background: var(--color-on-accent); transform: rotate(45deg); flex: 0 0 auto; }
+@keyframes faixa { to { transform: translateX(-50%); } }
+
+/* ---------- SEÇÕES ---------- */
+.secao { padding: 110px 0 40px; scroll-margin-top: 80px; }
+.indice { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-accent); margin-bottom: 14px; }
+.secao h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 6vw, 84px); line-height: .9; max-width: 14ch; }
+.apoio { color: var(--color-text-muted); margin-top: 18px; max-width: 560px; }
+.cabeca { margin-bottom: 48px; }
+.sub-h { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-text-muted); margin: 40px 0 16px; }
+
+.painel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; }
+
+/* ---------- CORES ---------- */
+.cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.cor { border-radius: var(--radius-lg); border: 1px solid var(--color-border); overflow: hidden; background: var(--color-surface); cursor: pointer; transition: border-color .3s, transform var(--dur-base) var(--ease); text-align: left; }
+.cor:hover { border-color: var(--color-accent-border); transform: translateY(-4px); }
+.cor__amostra { height: 120px; position: relative; }
+.cor__info { padding: 14px 16px; }
+.cor__nome { font-weight: 600; font-size: 15px; }
+.cor__var { font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); margin-top: 2px; }
+.cor__hex { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); }
+.xadrez { background-image: linear-gradient(45deg, #222 25%, transparent 25%), linear-gradient(-45deg, #222 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #222 75%), linear-gradient(-45deg, transparent 75%, #222 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; background-color: #333; }
+
+.tons { display: flex; height: 72px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+.tons div { flex: 1; display: flex; align-items: flex-end; padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--color-on-accent); }
+.tons div.claro { color: var(--color-text); }
+
+/* ---------- TIPOGRAFIA ---------- */
+.fontes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.fonte { padding: 26px; border-radius: var(--radius-lg); background: var(--color-glass-card); border: 1px solid var(--color-border); min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+.fonte em { font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--color-accent); }
+.fonte .aa { font-size: 88px; line-height: 1; }
+.fonte i { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); letter-spacing: .1em; text-transform: uppercase; }
+.escala { border-top: 1px solid var(--color-border); }
+.escala > div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--color-border); }
+.escala .rot { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); line-height: 1.6; }
+.escala .rot b { color: var(--color-accent); font-weight: 400; display: block; }
+.d { font-family: var(--font-display); text-transform: uppercase; line-height: .9; }
+
+/* ---------- ESPAÇAMENTO ---------- */
+.espacos > div { display: grid; grid-template-columns: 110px 70px 1fr; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 12px; }
+.espacos .v { color: var(--color-accent); }
+.espacos .px { color: var(--color-text-muted); }
+.espacos .barra { height: 12px; background: var(--color-accent); border-radius: var(--radius-xs); box-shadow: 0 0 12px rgba(255,59,46,.35); }
+
+/* ---------- RAIOS & SOMBRAS ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.raio, .sombra { aspect-ratio: 1.3; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; font-family: var(--font-mono); font-size: 12px; }
+.raio { background: var(--color-surface-2); border: 1px solid var(--color-border-strong); }
+.raio b, .sombra b { color: var(--color-accent); font-weight: 400; }
+.raio span, .sombra span { color: var(--color-text-muted); }
+.sombra { background: var(--color-surface-2); border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+.sombra-palco { background: var(--color-bg); border-radius: var(--radius-lg); padding: 40px 30px; border: 1px solid var(--color-border); }
+
+/* ---------- COMPONENTES ---------- */
+.botao { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; font-size: 16px; box-shadow: var(--shadow-cta); transition: transform .25s var(--ease), box-shadow .25s, background .25s, border-color .25s; }
+.botao:hover { box-shadow: var(--shadow-cta-hover); transform: translateY(-2px); }
+.botao svg { transition: transform .25s var(--ease); }
+.botao:hover svg { transform: translateX(4px); }
+.botao--fantasma { background: transparent; color: var(--color-text); box-shadow: none; border: 1px solid var(--color-border-strong); backdrop-filter: blur(8px); }
+.botao--fantasma:hover { border-color: var(--color-text); box-shadow: none; }
+.botao--sm { padding: 11px 20px; font-size: 14px; box-shadow: none; }
+.pilula { display: inline-flex; font-size: 13px; padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.pilula:hover { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.link-seta { font-weight: 600; border-bottom: 1px solid var(--color-accent); padding-bottom: 2px; }
+
+.linha-comp { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 10px 16px; border-radius: var(--radius-pill); font-size: 15px; border: 1px solid var(--color-border-strong); color: var(--color-text-muted); transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast); }
+.chip:hover { color: var(--color-text); border-color: var(--color-text); }
+.chip:active { transform: scale(.96); }
+.chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+
+.passo { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.passo span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--color-border-strong); transition: .3s; }
+.passo.feito span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+.selos { display: flex; flex-wrap: wrap; gap: 10px; }
+.selo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: var(--radius-pill); background: rgba(10,10,10,.7); border: 1px solid var(--color-border); backdrop-filter: blur(8px); }
+.selo--ok .ponto { animation: pulsar 1.8s ease-in-out infinite; }
+.selo--off .ponto { background: var(--color-text-muted); box-shadow: none; animation: none; }
+.selo--accent { background: var(--color-accent-soft); border-color: var(--color-accent-border); color: var(--color-accent); }
+
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.depo { padding: 28px; border-radius: var(--radius-lg); background: var(--color-bg); border: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 22px; transition: border-color .3s, transform var(--dur-base) var(--ease); }
+.depo:hover { border-color: var(--color-accent-border); transform: translateY(-4px); }
+.estrelas { color: var(--color-accent); letter-spacing: 3px; font-size: 15px; }
+.depo blockquote { font-size: 19px; line-height: 1.45; flex: 1; }
+.depo figcaption { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #2a2a2a, #3b3b3b); display: grid; place-items: center; color: var(--color-text); font-size: 12px; }
+
+.vira { position: relative; height: 260px; perspective: 1200px; cursor: pointer; text-align: left; }
+.vira__face { position: absolute; inset: 0; padding: 26px; border-radius: var(--radius-lg); display: flex; flex-direction: column; justify-content: space-between; backface-visibility: hidden; transition: transform var(--dur-slow) var(--ease); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-card); line-height: 1; text-transform: uppercase; }
+.vira__face em { font-style: normal; font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: var(--ls-label); }
+.vira__frente { background: var(--color-glass-card); border: 1px solid var(--color-border); backdrop-filter: blur(10px); }
+.vira__frente em { color: var(--color-accent); }
+.vira__frente i { font-style: normal; font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--color-text-muted); letter-spacing: .1em; }
+.vira__verso { background: var(--color-accent); color: var(--color-on-accent); transform: rotateY(180deg); font-family: var(--font-text); font-weight: 500; font-size: 18px; line-height: 1.35; text-transform: none; }
+.vira__verso em { font-family: var(--font-display); font-weight: 900; font-size: 32px; letter-spacing: 0; text-transform: uppercase; }
+.vira.virado .vira__frente { transform: rotateY(-180deg); }
+.vira.virado .vira__verso { transform: rotateY(0); }
+
+.faq { border-top: 1px solid var(--color-border); }
+.faq details { border-bottom: 1px solid var(--color-border); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-size: 20px; font-weight: 500; transition: color var(--dur-fast); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--color-accent); }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 24px; color: var(--color-accent); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: var(--color-text-muted); padding: 0 40px 22px 0; }
+
+.preview { padding: 18px 20px; border-radius: var(--radius-md); background: var(--color-bg); border: 1px dashed var(--color-border-strong); }
+.preview small { display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--color-text-muted); margin-bottom: 6px; }
+
+.estilo-lista { border-top: 1px solid var(--color-border); }
+.estilo-lista button { width: 100%; display: grid; grid-template-columns: 50px 1fr 40px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--color-border); text-align: left; }
+.estilo-lista .num { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+.estilo-lista .nome { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 60px); line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--color-border-strong); transition: color .4s var(--ease), -webkit-text-stroke-color .4s; }
+.estilo-lista .seta { font-size: 28px; color: var(--color-accent); opacity: 0; transform: translateX(-12px); transition: .4s var(--ease); }
+.estilo-lista button:hover .nome, .estilo-lista button.ativo .nome { color: var(--color-text); -webkit-text-stroke-color: transparent; }
+.estilo-lista button:hover .num, .estilo-lista button.ativo .num { color: var(--color-accent); }
+.estilo-lista button:hover .seta, .estilo-lista button.ativo .seta { opacity: 1; transform: none; }
+
+.zap-demo { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: var(--color-on-accent); box-shadow: var(--shadow-float); position: relative; }
+.zap-demo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-accent); animation: onda 2.4s ease-out infinite; }
+@keyframes onda { to { transform: scale(1.6); opacity: 0; } }
+
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ---------- CÓDIGO ---------- */
+.codigo { position: relative; margin-top: 18px; border-radius: var(--radius-md); background: #070707; border: 1px solid var(--color-border); overflow: hidden; }
+.codigo__topo { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
+.copy { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); color: var(--color-text); transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.copy:hover { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.copy.ok { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+pre { padding: 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--color-text-soft); max-height: 520px; }
+pre .c { color: #6f6a63; }
+pre .k { color: var(--color-accent); }
+
+/* ---------- RODAPÉ ---------- */
+.rodape { margin-top: 100px; border-top: 1px solid var(--color-border); padding: 40px 0 30px; }
+.rodape .inner { width: min(100% - 40px, var(--container)); margin-inline: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; color: var(--color-text-muted); font-size: 14px; }
+.rodape .inner .d { font-size: 40px; color: var(--color-text); }
+
+@media (max-width: 980px) {
+  .wrap { grid-template-columns: 1fr; }
+  .lateral { display: none; }
+  .topo__nav { display: none; }
+  .fontes, .cards3, .comp-grid { grid-template-columns: 1fr; }
+  .escala > div { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca">tattoo<b>doll</b>studio</a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#tokens">Tokens</a>
+  </nav>
+  <a href="#quickstart" class="topo__cta">Usar agora</a>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="inner">
+    <span class="kicker"><span class="ponto"></span>Design System · v1.0 · Dark</span>
+    <h1>
+      <span class="l">Tinta preta,</span>
+      <span class="l">traço preciso,</span>
+      <span class="l"><span class="vermelho">um</span> <span class="vazado">vermelho.</span></span>
+    </h1>
+    <p class="sub">A identidade visual do estúdio documentada como tokens: fundo quase preto, texto cor de osso, display condensado em caixa alta e um único vermelho que acende tudo.</p>
+    <div class="hero__acoes">
+      <a href="#tokens" class="botao">Ver tokens
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://ciro-luiz-tattoo-gules.vercel.app/" target="_blank" rel="noopener" class="botao botao--fantasma">Site de origem</a>
+    </div>
+    <ul class="numeros">
+      <li><strong>6</strong><span>cores sólidas</span></li>
+      <li><strong>3</strong><span>famílias tipográficas</span></li>
+      <li><strong>4px</strong><span>unidade de espaçamento</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilha">
+    <span>Cores</span><i></i><span>Tipografia</span><i></i><span>Espaçamento</span><i></i><span>Raios</span><i></i><span>Sombras</span><i></i><span>Componentes</span><i></i><span>Tokens</span><i></i>
+    <span>Cores</span><i></i><span>Tipografia</span><i></i><span>Espaçamento</span><i></i><span>Raios</span><i></i><span>Sombras</span><i></i><span>Componentes</span><i></i><span>Tokens</span><i></i>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="lateral">
+    <ol>
+      <li><a href="#cores"><span>01</span>Cores</a></li>
+      <li><a href="#tipografia"><span>02</span>Tipografia</a></li>
+      <li><a href="#espacamento"><span>03</span>Espaçamento</a></li>
+      <li><a href="#raios"><span>04</span>Raios</a></li>
+      <li><a href="#sombras"><span>05</span>Sombras</a></li>
+      <li><a href="#componentes"><span>06</span>Componentes</a></li>
+      <li><a href="#tokens"><span>07</span>Tokens</a></li>
+      <li><a href="#quickstart"><span>08</span>Quick Start</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <!-- 01 CORES -->
+    <section class="secao" id="cores">
+      <div class="cabeca">
+        <p class="indice">[01] Cores</p>
+        <h2>Preto, osso e um vermelho.</h2>
+        <p class="apoio">Paleta mínima e quente. Superfícies variam só alguns tons acima do fundo; linhas são o osso com opacidade. Clique numa cor para copiar o hex.</p>
+      </div>
+
+      <div class="cores" id="paleta"></div>
+
+      <p class="sub-h">Accent strip · tons do vermelho</p>
+      <div class="tons">
+        <div style="background:#ff3b2e">#FF3B2E</div>
+        <div style="background:rgba(255,59,46,.85)">85%</div>
+        <div style="background:rgba(255,59,46,.65)">65%</div>
+        <div style="background:rgba(255,59,46,.5)" class="claro">50%</div>
+        <div style="background:rgba(255,59,46,.14)" class="claro">14%</div>
+        <div style="background:rgba(255,110,60,.22)" class="claro">brasa 22%</div>
+      </div>
+
+      <div class="codigo">
+        <div class="codigo__topo">colors.css <button class="copy">Copy</button></div>
+<pre><span class="c">/* COLORS */</span>
+--color-bg: <span class="k">#0a0a0a</span>;
+--color-surface: <span class="k">#131313</span>;
+--color-surface-2: <span class="k">#1b1b1b</span>;
+--color-text: <span class="k">#ece8e1</span>;
+--color-text-muted: <span class="k">#a39e96</span>;
+--color-text-soft: <span class="k">#d6d1c9</span>;
+--color-accent: <span class="k">#ff3b2e</span>;
+--color-on-accent: <span class="k">#0a0a0a</span>;
+--color-border: <span class="k">rgba(236, 232, 225, 0.12)</span>;
+--color-border-strong: <span class="k">rgba(236, 232, 225, 0.28)</span>;
+--color-hover-fill: <span class="k">rgba(236, 232, 225, 0.08)</span>;
+--color-glass: <span class="k">rgba(10, 10, 10, 0.55)</span>;
+--color-accent-soft: <span class="k">rgba(255, 59, 46, 0.14)</span>;</pre>
+      </div>
+    </section>
+
+    <!-- 02 TIPOGRAFIA -->
+    <section class="secao" id="tipografia">
+      <div class="cabeca">
+        <p class="indice">[02] Tipografia</p>
+        <h2>Condensada, alta, em caixa alta.</h2>
+        <p class="apoio">Big Shoulders Display carrega títulos e números. Archivo cuida do texto corrido. JetBrains Mono marca índices, rótulos e metadados, sempre em caixa alta com tracking de 0.12em.</p>
+      </div>
+
+      <div class="fontes">
+        <div class="fonte"><em>Display</em><span class="aa d" style="font-weight:900">Aa</span><i>Big Shoulders Display · 700 / 800 / 900</i></div>
+        <div class="fonte"><em>Texto</em><span class="aa" style="font-family:var(--font-text);font-weight:500">Aa</span><i>Archivo · 400 / 500 / 600</i></div>
+        <div class="fonte"><em>Mono</em><span class="aa" style="font-family:var(--font-mono);font-size:72px">Aa</span><i>JetBrains Mono · 400 / 500</i></div>
+      </div>
+
+      <p class="sub-h">Escala</p>
+      <div class="escala">
+        <div><p class="rot"><b>--fs-hero</b>clamp(58–168px) · 900 · lh .86</p><p class="d" style="font-size:clamp(48px,7vw,104px);font-weight:900">Arte na <span class="vazado">pele</span></p></div>
+        <div><p class="rot"><b>--fs-h2</b>clamp(44–96px) · 900 · lh .9</p><p class="d" style="font-size:clamp(40px,5vw,72px);font-weight:900">Quem faz a primeira, volta.</p></div>
+        <div><p class="rot"><b>--fs-h3</b>48px · 900</p><p class="d" style="font-size:48px;font-weight:900">Ciro Luiz</p></div>
+        <div><p class="rot"><b>--fs-stat</b>clamp(30–48px) · 800</p><p class="d" style="font-size:48px;font-weight:800;text-transform:none">160+</p></div>
+        <div><p class="rot"><b>--fs-lead</b>20px · 500</p><p style="font-size:20px;font-weight:500">Desenho exclusivo, traço preciso e um estúdio onde você se sente em casa.</p></div>
+        <div><p class="rot"><b>--fs-body</b>17px · 400 · lh 1.45</p><p style="font-size:17px">Texto corrido em Archivo, cor osso sobre preto, com contraste confortável para leitura longa.</p></div>
+        <div><p class="rot"><b>--fs-sm</b>15px · 400 · muted</p><p style="font-size:15px;color:var(--color-text-muted)">Apoio, legendas e horários em cinza quente.</p></div>
+        <div><p class="rot"><b>--fs-label</b>12px · mono · 0.12em</p><p class="indice" style="margin:0">[03] Equipe · Tatuador</p></div>
+      </div>
+
+      <div class="codigo">
+        <div class="codigo__topo">typography.css <button class="copy">Copy</button></div>
+<pre><span class="c">/* Google Fonts */</span>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Archivo:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+
+<span class="c">/* TYPOGRAPHY */</span>
+--font-display: <span class="k">'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif</span>;
+--font-text: <span class="k">'Archivo', system-ui, sans-serif</span>;
+--font-mono: <span class="k">'JetBrains Mono', ui-monospace, monospace</span>;
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .88;
+}
+.indice {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.vazado { color: transparent; -webkit-text-stroke: 2px var(--color-text); }</pre>
+      </div>
+    </section>
+
+    <!-- 03 ESPAÇAMENTO -->
+    <section class="secao" id="espacamento">
+      <div class="cabeca">
+        <p class="indice">[03] Espaçamento</p>
+        <h2>Base de 4px.</h2>
+        <p class="apoio">Os valores medidos (4, 8, 12, 16, 20, 24, 28, 32, 40, 56, 64, 80) caem numa grade de 4px. Seções respiram com <code>clamp(90px, 12vw, 150px)</code> de padding vertical e o container tem 1280px.</p>
+      </div>
+      <div class="espacos" id="espacos"></div>
+      <div class="codigo">
+        <div class="codigo__topo">spacing.css <button class="copy">Copy</button></div>
+<pre><span class="c">/* SPACING — base 4px */</span>
+--space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+--space-4: 16px;  --space-5: 20px;  --space-6: 24px;
+--space-7: 28px;  --space-8: 32px;  --space-10: 40px;
+--space-14: 56px; --space-16: 64px; --space-20: 80px;
+--space-section: <span class="k">clamp(90px, 12vw, 150px)</span>;
+--container: <span class="k">1280px</span>;</pre>
+      </div>
+    </section>
+
+    <!-- 04 RAIOS -->
+    <section class="secao" id="raios">
+      <div class="cabeca">
+        <p class="indice">[04] Raios</p>
+        <h2>Pílula ou cartão.</h2>
+        <p class="apoio">Quase tudo que é clicável é pílula (999px). Cartões usam 22px. Painéis secundários, 16px.</p>
+      </div>
+      <div class="grade">
+        <div class="raio" style="border-radius:2px"><b>--radius-xs</b><span>2px · indicadores</span></div>
+        <div class="raio" style="border-radius:16px"><b>--radius-md</b><span>16px · preview</span></div>
+        <div class="raio" style="border-radius:22px"><b>--radius-lg</b><span>22px · cards</span></div>
+        <div class="raio" style="border-radius:999px;aspect-ratio:2.4;align-items:center;justify-content:center;text-align:center"><b>--radius-pill</b><span>999px</span></div>
+        <div class="raio" style="border-radius:50%;aspect-ratio:1;align-items:center;justify-content:center;text-align:center"><b>--radius-circle</b><span>50%</span></div>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">radius.css <button class="copy">Copy</button></div>
+<pre><span class="c">/* RADIUS */</span>
+--radius-xs: 2px;
+--radius-md: 16px;
+--radius-lg: 22px;
+--radius-pill: 999px;
+--radius-circle: 50%;</pre>
+      </div>
+    </section>
+
+    <!-- 05 SOMBRAS -->
+    <section class="secao" id="sombras">
+      <div class="cabeca">
+        <p class="indice">[05] Sombras</p>
+        <h2>Só o vermelho brilha.</h2>
+        <p class="apoio">Não há sombras neutras. Toda sombra é um brilho vermelho embaixo do CTA ou um halo em pontos de status. A profundidade vem de vidro com blur e linhas finas.</p>
+      </div>
+      <div class="sombra-palco">
+        <div class="grade">
+          <div class="sombra" style="box-shadow:var(--shadow-cta)"><b>--shadow-cta</b><span>0 14 34 -12 · 65%</span></div>
+          <div class="sombra" style="box-shadow:var(--shadow-cta-hover)"><b>--shadow-cta-hover</b><span>0 18 44 -10 · 85%</span></div>
+          <div class="sombra" style="box-shadow:var(--shadow-float)"><b>--shadow-float</b><span>0 14 30 -10 · 60%</span></div>
+          <div class="sombra" style="box-shadow:var(--shadow-glow)"><b>--shadow-glow</b><span>0 0 10 · 100%</span></div>
+        </div>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">shadows.css <button class="copy">Copy</button></div>
+<pre><span class="c">/* SHADOWS */</span>
+--shadow-cta: 0 14px 34px -12px <span class="k">rgba(255, 59, 46, 0.65)</span>;
+--shadow-cta-hover: 0 18px 44px -10px <span class="k">rgba(255, 59, 46, 0.85)</span>;
+--shadow-float: 0 14px 30px -10px <span class="k">rgba(255, 59, 46, 0.6)</span>;
+--shadow-glow: 0 0 10px <span class="k">#ff3b2e</span>;
+
+<span class="c">/* vidro */</span>
+.vidro { background: rgba(10,10,10,.55); border: 1px solid var(--color-border); backdrop-filter: blur(14px); }</pre>
+      </div>
+    </section>
+
+    <!-- 06 COMPONENTES -->
+    <section class="secao" id="componentes">
+      <div class="cabeca">
+        <p class="indice">[06] Componentes</p>
+        <h2>Peças do estúdio.</h2>
+        <p class="apoio">Recriados a partir das regras CSS do site. Todos são interativos: passe o mouse, clique nos chips, vire o card e abra a dúvida.</p>
+      </div>
+
+      <p class="sub-h">Botões</p>
+      <div class="painel">
+        <div class="linha-comp">
+          <a href="#componentes" class="botao">Orçar minha tattoo
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#componentes" class="botao botao--fantasma">Ver portfólio</a>
+          <a href="#componentes" class="botao botao--sm">Orçar tattoo</a>
+          <a href="#componentes" class="pilula">WhatsApp</a>
+          <a href="#componentes" class="pilula">Instagram</a>
+          <a href="#componentes" class="link-seta">Como chegar →</a>
+          <span class="zap-demo" aria-label="Botão flutuante">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">button.css <button class="copy">Copy</button></div>
+<pre>.botao {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 17px 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600; font-size: 16px;
+  box-shadow: var(--shadow-cta);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+.botao:hover { box-shadow: var(--shadow-cta-hover); }
+.botao--fantasma {
+  background: transparent; color: var(--color-text); box-shadow: none;
+  border: 1px solid var(--color-border-strong); backdrop-filter: blur(8px);
+}
+.botao--fantasma:hover { border-color: var(--color-text); }</pre>
+      </div>
+
+      <p class="sub-h">Status &amp; selos</p>
+      <div class="painel">
+        <div class="selos">
+          <span class="selo selo--ok"><span class="ponto"></span>Aberto agora</span>
+          <span class="selo selo--off"><span class="ponto"></span>Fechado</span>
+          <span class="selo selo--accent">Fine line</span>
+          <span class="selo">Material descartável</span>
+          <span class="selo"><span class="estrelas" style="font-size:11px;letter-spacing:2px">★★★★★</span>5.0</span>
+        </div>
+        <div style="display:flex;gap:28px;margin-top:22px;flex-wrap:wrap">
+          <span class="passo feito"><span>1</span>Estilo</span>
+          <span class="passo feito"><span>2</span>Tamanho</span>
+          <span class="passo"><span>3</span>Região do corpo</span>
+        </div>
+      </div>
+
+      <p class="sub-h">Chips de seleção</p>
+      <div class="painel">
+        <div class="chips" id="chips">
+          <button class="chip" aria-pressed="true">Fine line</button>
+          <button class="chip" aria-pressed="false">Autoral</button>
+          <button class="chip" aria-pressed="false">Fechamento</button>
+          <button class="chip" aria-pressed="false">Homenagem</button>
+          <button class="chip" aria-pressed="false">Ainda não sei</button>
+        </div>
+        <div class="preview" style="margin-top:18px">
+          <small>Sua mensagem</small>
+          <span id="preview-txt">Olá! Quero orçar uma tattoo: Fine line.</span>
+        </div>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">chip.css <button class="copy">Copy</button></div>
+<pre>.chip {
+  padding: 10px 16px; border-radius: var(--radius-pill); font-size: 15px;
+  border: 1px solid var(--color-border-strong); color: var(--color-text-muted);
+}
+.chip:hover { color: var(--color-text); border-color: var(--color-text); }
+.chip[aria-pressed="true"] {
+  background: var(--color-text); color: var(--color-bg); border-color: var(--color-text);
+}</pre>
+      </div>
+
+      <p class="sub-h">Lista de estilos (texto vazado)</p>
+      <div class="estilo-lista" id="estilos">
+        <button class="ativo"><span class="num">01</span><span class="nome">Fine line</span><span class="seta">→</span></button>
+        <button><span class="num">02</span><span class="nome">Autoral</span><span class="seta">→</span></button>
+        <button><span class="num">03</span><span class="nome">Fechamentos</span><span class="seta">→</span></button>
+        <button><span class="num">04</span><span class="nome">Body piercing</span><span class="seta">→</span></button>
+      </div>
+
+      <p class="sub-h">Cards</p>
+      <div class="comp-grid">
+        <button class="vira" id="vira" aria-label="Virar card">
+          <div class="vira__face vira__frente"><em>01 · Dúvida</em><span>Dói muito?</span><i>Toque para virar</i></div>
+          <div class="vira__face vira__verso"><em>Depende.</em><span>Cada região sente diferente. A gente explica antes e faz pausas sempre que precisar.</span></div>
+        </button>
+        <figure class="depo">
+          <span class="estrelas">★★★★★</span>
+          <blockquote>“Minha primeira tatuagem e ficou muito melhor do que eu imaginava. Atendimento impecável.”</blockquote>
+          <figcaption><span class="avatar">MS</span>Cliente · Google</figcaption>
+        </figure>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">card.css <button class="copy">Copy</button></div>
+<pre>.card {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transition: border-color .3s, transform .4s var(--ease);
+}
+.card:hover { border-color: rgba(255, 59, 46, 0.5); transform: translateY(-4px); }
+
+.card--vidro {
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(10px);
+}</pre>
+      </div>
+
+      <p class="sub-h">FAQ</p>
+      <div class="faq">
+        <details open><summary>Vocês parcelam no cartão?</summary><p>Sim, o orçamento pode ser parcelado no cartão. Os detalhes saem junto com o valor.</p></details>
+        <details><summary>Preciso levar o desenho pronto?</summary><p>Não. Você traz a ideia e as referências, o desenho é criado do zero.</p></details>
+        <details><summary>Fazem piercing também?</summary><p>Sim, tattoo e piercing no mesmo lugar.</p></details>
+      </div>
+
+      <p class="sub-h">Faixa (marquee)</p>
+      <div class="codigo" style="margin-top:0">
+        <div class="codigo__topo">marquee.css <button class="copy">Copy</button></div>
+<pre>.faixa {
+  overflow: hidden;
+  background: var(--color-accent); color: var(--color-on-accent);
+  transform: rotate(-1.5deg);
+}
+.faixa__trilha { display: flex; width: max-content; gap: 28px; padding: 14px 0;
+  animation: faixa 26s linear infinite; }
+.faixa span { font-family: var(--font-display); font-weight: 900; font-size: 30px; text-transform: uppercase; }
+.faixa i { width: 12px; height: 12px; background: var(--color-on-accent); transform: rotate(45deg); }
+@keyframes faixa { to { transform: translateX(-50%); } }</pre>
+      </div>
+    </section>
+
+    <!-- 07 TOKENS -->
+    <section class="secao" id="tokens">
+      <div class="cabeca">
+        <p class="indice">[07] Tokens</p>
+        <h2>Tudo num :root.</h2>
+        <p class="apoio">Bloco completo, pronto para colar. Os comentários mostram o nome original de cada variável no site.</p>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">tokens.css <button class="copy">Copy</button></div>
+<pre id="tokens-pre">:root {
+  <span class="c">/* COLORS — base */</span>
+  --color-bg: #0a0a0a;            <span class="c">/* --preto */</span>
+  --color-surface: #131313;       <span class="c">/* --carvao */</span>
+  --color-surface-2: #1b1b1b;     <span class="c">/* --carvao-2 */</span>
+  --color-text: #ece8e1;          <span class="c">/* --osso */</span>
+  --color-text-muted: #a39e96;    <span class="c">/* --cinza */</span>
+  --color-text-soft: #d6d1c9;
+  --color-accent: #ff3b2e;        <span class="c">/* --vermelho */</span>
+  --color-on-accent: #0a0a0a;
+
+  <span class="c">/* COLORS — linhas e véus */</span>
+  --color-border: rgba(236, 232, 225, 0.12);        <span class="c">/* --linha */</span>
+  --color-border-strong: rgba(236, 232, 225, 0.28); <span class="c">/* --linha-forte */</span>
+  --color-hover-fill: rgba(236, 232, 225, 0.08);
+  --color-glass: rgba(10, 10, 10, 0.55);
+  --color-glass-card: rgba(20, 20, 20, 0.75);
+  --color-accent-soft: rgba(255, 59, 46, 0.14);
+  --color-accent-border: rgba(255, 59, 46, 0.5);
+
+  <span class="c">/* TYPOGRAPHY */</span>
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-text: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-hero: clamp(58px, 11vw, 168px);
+  --fs-h2: clamp(44px, 7vw, 96px);
+  --fs-h3: 48px;
+  --fs-stat: clamp(30px, 4vw, 48px);
+  --fs-card: 32px;
+  --fs-lead: 20px;
+  --fs-body: 17px;
+  --fs-sm: 15px;
+  --fs-xs: 13px;
+  --fs-label: 12px;
+  --fs-micro: 11px;
+  --lh-display: 0.88;
+  --lh-body: 1.45;
+  --ls-label: 0.12em;
+  --ls-hero: -0.01em;
+
+  <span class="c">/* SPACING — base 4px */</span>
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-section: clamp(90px, 12vw, 150px);
+  --container: 1280px;
+
+  <span class="c">/* RADIUS */</span>
+  --radius-xs: 2px;
+  --radius-md: 16px;
+  --radius-lg: 22px;              <span class="c">/* --raio */</span>
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  <span class="c">/* SHADOWS */</span>
+  --shadow-cta: 0 14px 34px -12px rgba(255, 59, 46, 0.65);
+  --shadow-cta-hover: 0 18px 44px -10px rgba(255, 59, 46, 0.85);
+  --shadow-float: 0 14px 30px -10px rgba(255, 59, 46, 0.6);
+  --shadow-glow: 0 0 10px #ff3b2e;
+
+  <span class="c">/* MOTION */</span>
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);  <span class="c">/* --ease */</span>
+  --dur-fast: .2s;
+  --dur-base: .4s;
+  --dur-slow: .8s;
+}</pre>
+      </div>
+    </section>
+
+    <!-- 08 QUICK START -->
+    <section class="secao" id="quickstart">
+      <div class="cabeca">
+        <p class="indice">[08] Quick Start</p>
+        <h2>Comece em 3 passos.</h2>
+      </div>
+      <div style="display:grid;gap:22px">
+        <span class="passo feito"><span>1</span>Importe as fontes do Google Fonts</span>
+        <span class="passo feito"><span>2</span>Cole o bloco de tokens no seu CSS</span>
+        <span class="passo feito"><span>3</span>Monte a página com a base abaixo</span>
+      </div>
+      <div class="codigo">
+        <div class="codigo__topo">index.html <button class="copy">Copy</button></div>
+<pre>&lt;link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Archivo:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+
+&lt;style&gt;
+  body { background: var(--color-bg); color: var(--color-text);
+         font: var(--fs-body)/var(--lh-body) var(--font-text); }
+  ::selection { background: var(--color-accent); color: var(--color-bg); }
+  h1 { font: 900 var(--fs-hero)/.86 var(--font-display); text-transform: uppercase; }
+  .indice { font: 12px var(--font-mono); letter-spacing: .12em;
+            text-transform: uppercase; color: var(--color-accent); }
+&lt;/style&gt;
+
+&lt;section&gt;
+  &lt;p class="indice"&gt;[01] Estúdio&lt;/p&gt;
+  &lt;h1&gt;Sua ideia merece virar &lt;span style="color:var(--color-accent)"&gt;arte&lt;/span&gt;&lt;/h1&gt;
+  &lt;a class="botao" href="#orcamento"&gt;Orçar minha tattoo&lt;/a&gt;
+&lt;/section&gt;</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="rodape">
+  <div class="inner">
+    <span class="d">tattoo<span class="vermelho">doll</span>studio</span>
+    <span>Extraído de ciro-luiz-tattoo-gules.vercel.app · dezembro de 2026</span>
+  </div>
+</footer>
+
+<script>
+// Paleta
+const cores = [
+  ['Preto (fundo)', '--color-bg', '#0A0A0A'],
+  ['Carvão (surface)', '--color-surface', '#131313'],
+  ['Carvão 2', '--color-surface-2', '#1B1B1B'],
+  ['Osso (texto)', '--color-text', '#ECE8E1'],
+  ['Osso suave', '--color-text-soft', '#D6D1C9'],
+  ['Cinza (muted)', '--color-text-muted', '#A39E96'],
+  ['Vermelho (accent)', '--color-accent', '#FF3B2E'],
+  ['Linha', '--color-border', 'rgba(236,232,225,.12)', true],
+  ['Linha forte', '--color-border-strong', 'rgba(236,232,225,.28)', true],
+  ['Vidro', '--color-glass', 'rgba(10,10,10,.55)', true],
+  ['Accent suave', '--color-accent-soft', 'rgba(255,59,46,.14)', true],
+];
+const paleta = document.getElementById('paleta');
+cores.forEach(([nome, v, hex, alfa]) => {
+  const b = document.createElement('button');
+  b.className = 'cor';
+  b.innerHTML = `<div class="cor__amostra ${alfa ? 'xadrez' : ''}"><div style="position:absolute;inset:0;background:${hex}"></div></div>
+    <div class="cor__info"><div class="cor__nome">${nome}</div><div class="cor__var">${v}</div><div class="cor__hex">${hex}</div></div>`;
+  b.addEventListener('click', () => copiar(hex, b.querySelector('.cor__hex'), hex));
+  paleta.appendChild(b);
+});
+
+// Espaçamentos
+const esp = [[1,4],[2,8],[3,12],[4,16],[5,20],[6,24],[7,28],[8,32],[10,40],[14,56],[16,64],[20,80]];
+const espEl = document.getElementById('espacos');
+esp.forEach(([n, px]) => {
+  espEl.insertAdjacentHTML('beforeend', `<div><span class="v">--space-${n}</span><span class="px">${px}px</span><span class="barra" style="width:${px * 4}px;max-width:100%"></span></div>`);
+});
+
+// Copiar
+function copiar(texto, alvo, original) {
+  const ok = () => {
+    if (alvo.classList.contains('copy')) {
+      alvo.textContent = 'Copiado'; alvo.classList.add('ok');
+      setTimeout(() => { alvo.textContent = 'Copy'; alvo.classList.remove('ok'); }, 1600);
+    } else {
+      alvo.textContent = 'Copiado!';
+      setTimeout(() => { alvo.textContent = original; }, 1200);
+    }
+  };
+  const fallback = () => {
+    const t = document.createElement('textarea');
+    t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    t.remove(); ok();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(ok, fallback);
+  else fallback();
+}
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', () => copiar(btn.closest('.codigo').querySelector('pre').innerText, btn));
+});
+
+// Chips
+const chips = document.querySelectorAll('#chips .chip');
+const prev = document.getElementById('preview-txt');
+chips.forEach(c => c.addEventListener('click', () => {
+  c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  const sel = [...chips].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.textContent);
+  prev.textContent = sel.length ? `Olá! Quero orçar uma tattoo: ${sel.join(', ')}.` : 'Escolha um estilo acima.';
+}));
+
+// Estilos
+document.querySelectorAll('#estilos button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#estilos button').forEach(x => x.classList.remove('ativo'));
+  b.classList.add('ativo');
+}));
+
+// Vira card
+document.getElementById('vira').addEventListener('click', e => e.currentTarget.classList.toggle('virado'));
+
+// Sidebar ativa
+const links = document.querySelectorAll('.lateral a, .topo__nav a');
+const obs = new IntersectionObserver(ents => ents.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle('atual', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main .secao').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

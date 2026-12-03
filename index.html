@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TattooDoll Studio | Tatuagem, Piercing e Sobrancelha em Goiânia</title>
+  <meta name="description" content="Estúdio privado de tatuagem, piercing e sobrancelha no Jardim América, Goiânia. Realismo, colorida e geek. Nota 4,9 no Google em 303 avaliações. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fontes carregam sem travar a primeira pintura da página -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <!-- primeiro quadro do vídeo do topo -->
+  <link rel="preload" as="image" href="assets/video-frames/frame_0001.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <div class="progresso" aria-hidden="true"><span id="barraProgresso"></span></div>
+
+  <!-- CABEÇALHO -->
+  <header class="topo" id="topo">
+    <a href="#inicio" class="topo__marca" aria-label="TattooDoll Studio, início">
+      <img class="logo" src="assets/logo.png" alt="TattooDoll Studio" width="236" height="112">
+    </a>
+
+    <nav class="topo__nav" aria-label="Navegação principal">
+      <a href="#estilos">Estilos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+
+    <a href="#orcamento" class="topo__cta">Orçar tattoo</a>
+
+    <button type="button" class="topo__burger" id="btnMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMobile">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu-mobile" id="menuMobile" aria-hidden="true">
+    <nav aria-label="Navegação mobile">
+      <a href="#estilos"><span>01</span>Estilos</a>
+      <a href="#duvidas"><span>02</span>Dúvidas</a>
+      <a href="#sobre"><span>03</span>Sobre nós</a>
+      <a href="#artistas"><span>04</span>Artistas</a>
+      <a href="#avaliacoes"><span>05</span>Avaliações</a>
+      <a href="#orcamento"><span>06</span>Orçamento</a>
+      <a href="#contato"><span>07</span>Contato</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO: vídeo ligado à rolagem; o conteúdo entra aos 70% do vídeo -->
+    <section class="hero" id="inicio" aria-label="Apresentação">
+     <div class="hero__fixo">
+      <div class="hero__fundo" aria-hidden="true">
+        <canvas id="videoHero" data-pasta="assets/video-frames" data-total="160"></canvas>
+        <div class="hero__vinheta"></div>
+      </div>
+
+      <div class="hero__dica" aria-hidden="true"><span>Role para baixo</span><i></i></div>
+
+      <div class="hero__conteudo container">
+        <p class="kicker hero-item"><span class="ponto"></span>Tatuagem, Piercing &amp; Sobrancelha · Jardim América, Goiânia</p>
+
+        <h1 class="hero__titulo">
+          <span class="linha"><span>Sua história</span></span>
+          <span class="linha"><span>em forma de <span class="vermelho">arte,</span></span></span>
+          <span class="linha"><span class="vazado">na sua pele.</span></span>
+        </h1>
+
+        <p class="hero__sub hero-item">Arte autoral, realismo e cor de outro nível, num estúdio privado e geek onde todo mundo é bem-vindo.</p>
+
+        <div class="hero__acoes hero-item">
+          <a href="#orcamento" class="botao botao--magnetico">
+            Orçar minha tattoo
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M11 5l5 5-5 5"/></svg>
+          </a>
+          <a href="https://www.instagram.com/tattoodollstudio/" target="_blank" rel="noopener noreferrer" class="botao botao--fantasma">Ver portfólio</a>
+        </div>
+
+        <ul class="hero__numeros hero-item" aria-label="Destaques">
+          <li><strong>4,9 <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>no Google em 303 avaliações</span></li>
+          <li><strong>10 anos</strong><span>de tatuagem e piercing</span></li>
+          <li><strong>13</strong><span>prêmios em convenções</span></li>
+        </ul>
+      </div>
+     </div>
+    </section>
+
+    <!-- FAIXA -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilha">
+        <span>Realismo preto e cinza</span><i></i><span>Colorida</span><i></i><span>Geek &amp; Anime</span><i></i><span>Comics</span><i></i><span>Body piercing</span><i></i><span>Design de sobrancelha</span><i></i>
+        <span>Realismo preto e cinza</span><i></i><span>Colorida</span><i></i><span>Geek &amp; Anime</span><i></i><span>Comics</span><i></i><span>Body piercing</span><i></i><span>Design de sobrancelha</span><i></i>
+      </div>
+    </div>
+
+    <!-- ESTILOS -->
+    <section class="secao" id="estilos" aria-labelledby="t-estilos">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-estilos">O que a gente <span class="vermelho">faz de melhor</span></h2>
+        </header>
+
+        <div class="estilos">
+          <ol class="estilos__lista" id="listaEstilos">
+            <li class="estilo" data-img="0">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">01</span>
+                <span class="estilo__nome">Realismo preto e cinza</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Retratos e cenas com profundidade de foto, sombra por sombra.</p>
+                  <img src="assets/estilo-realismo.webp" alt="Tatuagem realista em preto e cinza no ombro: leão de olhos amarelos entre relógios de números romanos" loading="lazy" width="416" height="516">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="1">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">02</span>
+                <span class="estilo__nome">Colorida</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Cor viva, saturada e que continua bonita depois de cicatrizada.</p>
+                  <img src="assets/estilo-colorida.webp" alt="Tatuagem colorida no ombro e peito: busto de estátua grega cercado por ondas azuis" loading="lazy" width="498" height="510">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="2">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">03</span>
+                <span class="estilo__nome">Geek &amp; Anime</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Seu personagem, seu jogo, sua saga. Desenhado por quem também é fã.</p>
+                  <img src="assets/estilo-geek.webp" alt="Tatuagem geek no antebraço: dragão azul de One Piece com chamas" loading="lazy" width="419" height="510">
+                </div>
+              </div>
+            </li>
+            <li class="estilo" data-img="3">
+              <button type="button" class="estilo__btn" aria-expanded="false">
+                <span class="estilo__num">04</span>
+                <span class="estilo__nome">Body piercing</span>
+                <span class="estilo__seta" aria-hidden="true">→</span>
+              </button>
+              <div class="estilo__det">
+                <div class="estilo__gaveta">
+                  <p>Perfuração com técnica premiada e joia escolhida com você.</p>
+                  <img src="assets/estilo-piercing.webp" alt="Dois piercings no lábio inferior com joias roxas" loading="lazy" width="385" height="516">
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="estilos__palco" id="palcoEstilos" aria-hidden="true">
+            <img src="assets/estilo-realismo.webp" alt="" class="ativo">
+            <img src="assets/estilo-colorida.webp" alt="" loading="lazy">
+            <img src="assets/estilo-geek.webp" alt="" loading="lazy">
+            <img src="assets/estilo-piercing.webp" alt="" loading="lazy">
+            <span class="estilos__selo">Arte da equipe TattooDoll</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS (CARDS QUE VIRAM) -->
+    <section class="secao duvidas" id="duvidas" aria-labelledby="t-duvidas">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-duvidas">Vira o card. <span class="vazado">A gente responde.</span></h2>
+        </header>
+
+        <div class="viras">
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>01</em>“Não tenho o desenho pronto.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Tranquilo</em>Manda a ideia, o print do personagem ou uma referência. A arte é criada junto com você.</span>
+          </button>
+          <!-- [CONFIRMAR] se o estúdio faz o teste com decalque -->
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>02</em>“E se não ficar bom em mim?”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Teste antes</em>A gente aplica o decalque na pele e só começa quando você aprovar.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>03</em>“Tenho medo de infeccionar.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Pode ficar tranquilo</em>Material descartável, biossegurança e tudo dentro das normas da Vigilância Sanitária.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>04</em>“Tenho receio de não me sentir à vontade.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Aqui é sua casa</em>Estúdio privado, comandado por duas mulheres, inclusivo e LGBTQ+ friendly.</span>
+          </button>
+          <button type="button" class="vira revelar" aria-pressed="false">
+            <span class="vira__face vira__frente"><em>05</em>“É minha primeira tattoo.”<i>Toque para ver</i></span>
+            <span class="vira__face vira__verso"><em>Relaxa</em>Cada etapa é explicada e a gente acompanha sua cicatrização pelo WhatsApp.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NÓS: vídeo do estúdio ligado à rolagem; cada texto entra numa troca de cenário -->
+    <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+     <div class="sobre__fixo">
+      <div class="sobre__fundo" aria-hidden="true">
+        <canvas id="videoSobre" data-pasta="assets/quadros-sobre" data-total="275"></canvas>
+        <div class="sobre__veu"></div>
+      </div>
+
+      <div class="container sobre__conteudo">
+        <header class="sobre__cabeca sobre-item" data-em="0">
+          <h2 id="t-sobre">O estúdio geek que você <span class="vermelho">estava procurando.</span></h2>
+        </header>
+
+        <ol class="sobre__textos">
+          <!-- recepção -->
+          <li class="sobre-item" data-em="0.08">
+            <span class="sobre__num" aria-hidden="true">01</span>
+            <span class="sobre__rotulo">Quem somos</span>
+            <div class="sobre__corpo"><div>
+              <p>Um estúdio privado, comandado por duas mulheres empreendedoras, com um objetivo: te dar a melhor experiência de tatuagem possível.</p>
+            </div></div>
+          </li>
+          <!-- quadros e troféus -->
+          <li class="sobre-item" data-em="0.33">
+            <span class="sobre__num" aria-hidden="true">02</span>
+            <span class="sobre__rotulo">10 anos de estrada</span>
+            <div class="sobre__corpo"><div>
+              <p>Uma década de tatuagem e piercing unindo criatividade, técnica e tecnologia numa arte que fica bonita a vida toda.</p>
+            </div></div>
+          </li>
+          <!-- vitrine de joias e colecionáveis -->
+          <li class="sobre-item" data-em="0.52">
+            <span class="sobre__num" aria-hidden="true">03</span>
+            <span class="sobre__rotulo">Seu lugar</span>
+            <div class="sobre__corpo"><div>
+              <p>Ambiente acolhedor, descontraído e seguro, onde todas as identidades de gênero e orientações sexuais são bem-vindas.</p>
+            </div></div>
+          </li>
+          <!-- escada das máscaras -->
+          <li class="sobre-item" data-em="0.85">
+            <span class="sobre__num" aria-hidden="true">04</span>
+            <span class="sobre__rotulo">Vem pra cá</span>
+            <div class="sobre__corpo"><div>
+              <p>Do seu personagem favorito a uma obra-prima só sua, a TattooDoll é o lugar certo.</p>
+              <a class="link-seta" href="https://maps.app.goo.gl/dxoqon29VfqADGGv6" target="_blank" rel="noopener noreferrer">Venha nos visitar →</a>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+     </div>
+    </section>
+
+    <!-- ARTISTAS -->
+    <section class="secao equipe" id="artistas" aria-labelledby="t-equipe">
+      <img src="assets/fachada.webp" alt="" class="equipe__fundo" loading="lazy" aria-hidden="true">
+      <div class="container">
+        <header class="cabeca revelar">
+          <h2 id="t-equipe">Quem vai <span class="vermelho">cuidar de você</span></h2>
+        </header>
+
+        <div class="equipe__grid">
+          <article class="pessoa revelar">
+            <div class="pessoa__foto"><img src="assets/tainara.webp" alt="Tainara Fidelis no estúdio" loading="lazy" width="356" height="458"></div>
+            <div class="pessoa__info">
+              <p class="pessoa__cargo">Tatuadora</p>
+              <h3>Tainara Fidelis</h3>
+              <p>Especialista em realismo preto e cinza. Paciência e detalhe para quem chega ansioso na primeira tattoo.</p>
+              <div class="pessoa__links">
+                <a href="https://www.instagram.com/tainarafidelistattoo/" target="_blank" rel="noopener noreferrer">@tainarafidelistattoo</a>
+                <a href="https://wa.me/5562991757945?text=Ol%C3%A1%2C%20Tainara!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pessoa revelar">
+            <div class="pessoa__foto"><img src="assets/francianny.webp" alt="Francianny Reis no estúdio" loading="lazy" width="270" height="404"></div>
+            <div class="pessoa__info">
+              <p class="pessoa__cargo">Tatuadora</p>
+              <h3>Francianny Reis</h3>
+              <p>8 anos de cor, comics e animes. Premiada 12 vezes em convenções de alto nível.</p>
+              <div class="pessoa__links">
+                <a href="https://www.instagram.com/franciannyreis/" target="_blank" rel="noopener noreferrer">@franciannyreis</a>
+                <a href="https://wa.me/5562991757945?text=Ol%C3%A1%2C%20Francianny!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pessoa revelar">
+            <div class="pessoa__foto"><img src="assets/jessy.webp" alt="Jessy Fidelis, body piercer" loading="lazy" width="245" height="308"></div>
+            <div class="pessoa__info">
+              <p class="pessoa__cargo">Body piercer e designer de sobrancelha</p>
+              <h3>Jessy Fidelis</h3>
+              <p>Mais de 10 anos de perfuração com técnica e leveza. 1º lugar em Melhor Procedimento de Piercing no Goiás Tattoo Festival 2022.</p>
+              <div class="pessoa__links">
+                <a href="https://www.instagram.com/jessy_tattoodoll/" target="_blank" rel="noopener noreferrer">@jessy_tattoodoll</a>
+                <a href="https://wa.me/556282198250?text=Ol%C3%A1%2C%20Jessy!%20Quero%20agendar%20um%20piercing." target="_blank" rel="noopener noreferrer">Agendar piercing</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Painel que abre ao passar o mouse (PC). [CONFIRMAR] especialidades de cada artista -->
+          <div class="equipe__detalhe" aria-hidden="true">
+            <div class="detalhe" data-artista="0">
+              <div class="detalhe__esp">
+                <p class="detalhe__rotulo">Especialidades</p>
+                <ul>
+                  <li><b>01</b>Realismo preto e cinza</li>
+                  <li><b>02</b>Fechamento de braço e antebraço</li>
+                  <li><b>03</b>Mitologia, animais e retratos</li>
+                  <li><b>04</b>Dark, caveiras e máscaras</li>
+                  <li><b>05</b>Primeira tattoo sem pressa</li>
+                </ul>
+                <div class="detalhe__botoes">
+                  <a class="botao botao--cheio" href="https://www.instagram.com/tainarafidelistattoo/" target="_blank" rel="noopener noreferrer" tabindex="-1">Ver mais no Instagram</a>
+                  <a class="botao botao--fantasma" href="https://wa.me/5562991757945?text=Ol%C3%A1%2C%20Tainara!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer" tabindex="-1">Chamar no WhatsApp</a>
+                </div>
+              </div>
+              <div class="detalhe__fotos">
+                <img src="assets/trabalhos/tainara-1.webp" alt="Fechamento de braço realista com leão, por Tainara" loading="lazy" width="300" height="456">
+                <img src="assets/trabalhos/tainara-2.webp" alt="Máscara de samurai realista na mão, por Tainara" loading="lazy" width="312" height="451">
+                <img src="assets/trabalhos/tainara-3.webp" alt="Zeus com moldura grega no antebraço, por Tainara" loading="lazy" width="257" height="451">
+                <img src="assets/trabalhos/tainara-4.webp" alt="Caveira com teia de aranha no antebraço, por Tainara" loading="lazy" width="461" height="451">
+              </div>
+            </div>
+            <div class="detalhe" data-artista="1">
+              <div class="detalhe__esp">
+                <p class="detalhe__rotulo">Especialidades</p>
+                <ul>
+                  <li><b>01</b>Tattoo colorida</li>
+                  <li><b>02</b>Anime e mangá</li>
+                  <li><b>03</b>Comics e cartoon</li>
+                  <li><b>04</b>Personagens geek do seu jeito</li>
+                  <li><b>05</b>12 prêmios em convenções</li>
+                </ul>
+                <div class="detalhe__botoes">
+                  <a class="botao botao--cheio" href="https://www.instagram.com/franciannyreis/" target="_blank" rel="noopener noreferrer" tabindex="-1">Ver mais no Instagram</a>
+                  <a class="botao botao--fantasma" href="https://wa.me/5562991757945?text=Ol%C3%A1%2C%20Francianny!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer" tabindex="-1">Chamar no WhatsApp</a>
+                </div>
+              </div>
+              <div class="detalhe__fotos">
+                <img src="assets/trabalhos/francianny-1.webp" alt="Personagem de anime colorida na mão, por Francianny" loading="lazy" width="301" height="372">
+                <img src="assets/trabalhos/francianny-2.webp" alt="Chopper de One Piece colorido, por Francianny" loading="lazy" width="285" height="359">
+                <img src="assets/trabalhos/francianny-3.webp" alt="Navio de One Piece nas ondas, por Francianny" loading="lazy" width="232" height="360">
+                <img src="assets/trabalhos/francianny-4.webp" alt="Mikasa de Attack on Titan colorida, por Francianny" loading="lazy" width="246" height="360">
+              </div>
+            </div>
+            <div class="detalhe" data-artista="2">
+              <div class="detalhe__esp">
+                <p class="detalhe__rotulo">Especialidades</p>
+                <ul>
+                  <li><b>01</b>Piercings de orelha</li>
+                  <li><b>02</b>Nariz, lábio e sobrancelha</li>
+                  <li><b>03</b>Composição de orelha completa</li>
+                  <li><b>04</b>Design de sobrancelha</li>
+                  <li><b>05</b>1º lugar no Goiás Tattoo Festival 2022</li>
+                </ul>
+                <div class="detalhe__botoes">
+                  <a class="botao botao--cheio" href="https://www.instagram.com/jessy_tattoodoll/" target="_blank" rel="noopener noreferrer" tabindex="-1">Ver mais no Instagram</a>
+                  <a class="botao botao--fantasma" href="https://wa.me/556282198250?text=Ol%C3%A1%2C%20Jessy!%20Quero%20agendar%20um%20piercing." target="_blank" rel="noopener noreferrer" tabindex="-1">Agendar no WhatsApp</a>
+                </div>
+              </div>
+              <div class="detalhe__fotos">
+                <img src="assets/trabalhos/jessy-1.webp" alt="Composição de piercings na orelha, por Jessy" loading="lazy" width="246" height="308">
+                <img src="assets/trabalhos/jessy-2.webp" alt="Piercings delicados na orelha com lua, por Jessy" loading="lazy" width="271" height="351">
+                <img src="assets/trabalhos/jessy-3.webp" alt="Piercings no nariz e no lábio, por Jessy" loading="lazy" width="254" height="308">
+                <img src="assets/trabalhos/jessy-4.webp" alt="Piercings de sobrancelha, por Jessy" loading="lazy" width="262" height="305">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="secao depo" id="avaliacoes" aria-labelledby="t-depo">
+      <div class="container">
+        <header class="cabeca cabeca--linha revelar">
+          <div>
+            <h2 id="t-depo">Quem faz a primeira, <span class="vazado">volta.</span></h2>
+          </div>
+          <a class="nota-google" href="https://maps.app.goo.gl/dxoqon29VfqADGGv6" target="_blank" rel="noopener noreferrer" aria-label="Nota 4,9 em 303 avaliações no Google. Ver no Google Maps">
+            <span class="nota-google__num">4,9</span>
+            <span class="nota-google__lado">
+              <span class="nota-google__estrelas" aria-hidden="true">★★★★★</span>
+              <span class="nota-google__qtd"><b data-conta="303">303</b> avaliações no Google</span>
+              <span class="nota-google__ver">Ver no Google Maps <i aria-hidden="true">→</i></span>
+            </span>
+          </a>
+        </header>
+      </div>
+
+      <!-- [CONFIRMAR] os 5 primeiros textos (Marcus, Thalyta, Rhayane, Richard, Geovane) são resumos; os demais são as avaliações reais do Google -->
+      <div class="depo__faixa">
+        <div class="depo__trilha">
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Chegou ansiosa e saiu segura. Teve acompanhamento no pós e uma cicatrização tranquila.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">TF</span><span>Thalyta F.<small>Primeira tattoo, com a Tainara</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Atendimento excelente! Me explicou tudo certinho sobre a perfuração e foi super atenciosa.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">AG</span><span>Ayla Gonzaga<small>Piercing</small></span></figcaption>
+          </figure>
+          <figure class="depo__card depo__card--longo">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>De início as profissionais são atenciosas e o atendimento é sem comparação. Ótima troca de ideias para a melhor escolha da arte. Já são cinco trabalhos que contrato do Studio, sempre bem executados. Surpreso com a evolução quanto ao uso da tecnologia para confecção da arte! Parabéns Fran, Tainara e Jessi pelo ambiente e o profissionalismo.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">AB</span><span>Adson Botelho<small>5 trabalhos no estúdio</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>“Desde o primeiro contato até a finalização... as meninas são incríveis e o trabalho é impecável.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">RS</span><span>Rhayane S.</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Ótimo atendimento, fiz dois piercings e deu tudo certo.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">H</span><span>Henayle<small>Dois piercings</small></span></figcaption>
+          </figure>
+          <figure class="depo__card depo__card--longo">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Um atendimento super humano e solícito de todas as meninas. A Tai tem um traço preciso em cada detalhe, cuidado do início ao fim do processo, além de um papo bom: a gente nem vê o tempo passar. Já vou entrar em contato para planejar as próximas!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">CM</span><span>Cacá Mendonça<small>Primeiras tattoos, com a Tainara</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Desenhos incríveis, traços perfeitos e limpeza impecável.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">G</span><span>Geovane</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <!-- segunda fileira, no sentido contrário, com outras avaliações -->
+      <div class="depo__faixa depo__faixa--volta">
+        <div class="depo__trilha">
+          <figure class="depo__card depo__card--longo">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Fiz uma perfuração com a Jessy e foi tudo perfeito, tudo esterilizado, dentro das normas de segurança. Me acolheu super, me deu apoio sobre a perfuração e ainda faz as manutenções se necessário! Recomendo muito!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">SM</span><span>Sara Malagoli<small>Piercing com a Jessy</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Atendimento atencioso desde o WhatsApp, muita paciência e acolhimento.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">MV</span><span>Marcus V.<small>Primeira tattoo, com a Francianny</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Ótimas profissionais! Já tenho 6 tattoos, todas com a Fran e a Tainara.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">NH</span><span>Nayara Henrich<small>6 tattoos no estúdio</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Um ótimo ambiente, fui muito bem atendida! Amei, minha tatuagem ficou perfeita. Ficou melhor do que eu imaginei. Muito obrigada!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">PA</span><span>Pabliny Araujo</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Simplesmente só faço minhas tatuagens lá. Atendimento perfeito, tatuagens perfeitas, minha amiga arrasa sempre 👏👏👏</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">TL</span><span>Tatao Linda<small>Cliente fiel</small></span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Equipe preparada, que transforma a sua ideia na tatuagem que você imaginou.</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">R</span><span>Richard</span></figcaption>
+          </figure>
+          <figure class="depo__card">
+            <div class="depo__topo"><span class="depo__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="depo__fonte">Google</span></div>
+            <blockquote>Fez minha primeira tattoo e ficou linda demais. Muito rápido, eu amei demais. Obrigadaaaa ❤️</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">ES</span><span>Evilly Sousa<small>Primeira tattoo</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO INTERATIVO -->
+    <section class="orc" id="orcamento" aria-labelledby="t-orc">
+     <div class="orc__palco">
+      <div class="orc__fundo" aria-hidden="true">
+        <canvas id="videoOrc" data-pasta="assets/quadros-orc" data-total="158"></canvas>
+        <div class="orc__veu"></div>
+      </div>
+      <div class="container orc__grid">
+        <header class="cabeca orc-item" data-em="0">
+          <h2 id="t-orc">Monte seu pedido <span class="vermelho">em 3 toques</span></h2>
+          <p class="cabeca__apoio">Escolha as opções, confira a mensagem e envie no WhatsApp. Sem compromisso.</p>
+        </header>
+
+        <form class="orc__form" id="formOrc" onsubmit="return false">
+          <div class="orc__progresso" aria-live="polite">
+            <div class="orc__barra" aria-hidden="true"><span id="orcBarra"></span></div>
+            <p id="orcPasso"><b>0</b> de 3 escolhidos</p>
+          </div>
+          <fieldset>
+            <legend><span>1</span>Estilo</legend>
+            <div class="chips" data-campo="estilo">
+              <button type="button" class="chip">Realismo preto e cinza</button>
+              <button type="button" class="chip">Colorida</button>
+              <button type="button" class="chip">Geek &amp; Anime</button>
+              <button type="button" class="chip">Ainda não sei</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span>2</span>Local do corpo</legend>
+            <div class="chips" data-campo="local">
+              <button type="button" class="chip">Braço</button>
+              <button type="button" class="chip">Antebraço</button>
+              <button type="button" class="chip">Perna</button>
+              <button type="button" class="chip">Costas</button>
+              <button type="button" class="chip">Costela</button>
+              <button type="button" class="chip">Mão</button>
+              <button type="button" class="chip">Outro</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span>3</span>Tamanho</legend>
+            <div class="chips" data-campo="tamanho">
+              <button type="button" class="chip">Pequena (até 7 cm)</button>
+              <button type="button" class="chip">Média (8 a 15 cm)</button>
+              <button type="button" class="chip">Grande (15 cm ou mais)</button>
+            </div>
+          </fieldset>
+          <fieldset class="orc__opcional">
+            <legend><span>4</span>Piercing <em>opcional</em></legend>
+            <div class="chips" data-campo="piercing">
+              <button type="button" class="chip">Orelha</button>
+              <button type="button" class="chip">Nariz</button>
+              <button type="button" class="chip">Lábio</button>
+              <button type="button" class="chip">Umbigo</button>
+              <button type="button" class="chip">Outro local</button>
+            </div>
+          </fieldset>
+
+          <div class="orc__preview">
+            <p class="orc__preview-rotulo">Sua mensagem</p>
+            <p id="previewMsg">Olá, TattooDoll! Quero orçar uma tattoo.</p>
+          </div>
+
+          <a href="https://wa.me/5562991757945" target="_blank" rel="noopener noreferrer" class="botao botao--cheio" id="btnEnviarOrc">
+            Enviar no WhatsApp
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg>
+          </a>
+          <p class="orc__nota">Tem o print do personagem salvo no celular? Manda junto na conversa.</p>
+        </form>
+      </div>
+     </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="secao faq" aria-labelledby="t-faq">
+      <div class="container faq__grid">
+        <header class="cabeca revelar">
+          <h2 id="t-faq">Antes de <span class="vazado">marcar</span></h2>
+        </header>
+        <div class="faq__lista revelar">
+          <details open>
+            <summary>Quanto custa uma tatuagem?</summary>
+            <p>Depende do tamanho, do estilo e do local do corpo. O orçamento pelo WhatsApp é rápido e sem compromisso.</p>
+          </details>
+          <!-- [CONFIRMAR] formas de pagamento (Pix, dinheiro, cartão parcelado?) -->
+          <details>
+            <summary>Vocês parcelam?</summary>
+            <p>As formas de pagamento são combinadas junto com o orçamento, pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Faço piercing no mesmo lugar?</summary>
+            <p>Sim, com a Jessy, no mesmo estúdio. E ainda dá para fazer a sobrancelha.</p>
+          </details>
+          <details>
+            <summary>Preciso levar o desenho?</summary>
+            <p>Não. Uma ideia já basta, a arte é criada com você.</p>
+          </details>
+          <details>
+            <summary>Vocês tatuam personagens de anime, jogo e HQ?</summary>
+            <p>É a nossa especialidade. Fala qual é o seu.</p>
+          </details>
+          <details>
+            <summary>Preciso agendar?</summary>
+            <p>Sim. O estúdio é privado e atende só com hora marcada.</p>
+          </details>
+          <details>
+            <summary>O estúdio é um lugar seguro para mim?</summary>
+            <p>Sim. Somos um espaço inclusivo, onde todas as identidades de gênero e orientações sexuais são bem-vindas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape" id="contato" aria-label="Contato, endereço e horário">
+      <div class="container">
+        <div class="rodape__grid">
+          <div>
+            <p class="indice">Horário</p>
+            <p class="status" id="statusAberto"><span class="ponto"></span><span>Confira o horário</span></p>
+            <ul class="horarios">
+              <li><span>Terça a sábado</span><strong>13h30 às 18h30</strong></li>
+              <li><span>Domingo e segunda</span><strong>Fechado</strong></li>
+            </ul>
+          </div>
+          <div>
+            <p class="indice">Endereço</p>
+            <address>R. C-30, Qd 33, Lt 19, Sala 5<br>Jardim América, Goiânia - GO, 74265-200</address>
+            <a class="link-seta" href="https://maps.app.goo.gl/dxoqon29VfqADGGv6" target="_blank" rel="noopener noreferrer">Abrir no Maps →</a>
+          </div>
+          <div>
+            <p class="indice">Contato</p>
+            <ul class="contatos">
+              <li><span>Tatuagem</span><a href="https://wa.me/5562991757945" target="_blank" rel="noopener noreferrer">(62) 99175-7945</a></li>
+              <li><span>Piercing</span><a href="https://wa.me/556282198250" target="_blank" rel="noopener noreferrer">(62) 8219-8250</a></li>
+              <li><span>Instagram</span><a href="https://www.instagram.com/tattoodollstudio/" target="_blank" rel="noopener noreferrer">@tattoodollstudio</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape__base">
+          <p>© <span id="ano">2026</span> TattooDoll Studio</p>
+          <a href="#inicio">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <a href="https://wa.me/5562991757945?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer" class="zap" aria-label="Chamar no WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg>
+  </a>
+
+  <div class="luz apagada" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__anel"><span class="cursor__texto"></span></span>
+    <span class="cursor__ponto"></span>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
