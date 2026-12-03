@@ -148,12 +148,18 @@
         ctx.drawImage(img, (L - w) / 2, (A - h) / 2, w, h);
         return;
       }
-      const h = A, w = iw * (A / ih);
+      // começo: o vídeo cobre a tela toda; descendo, encolhe até virar o painel
+      const cobre = Math.max(L / iw, A / ih), painel = A / ih;
+      const encolhe = suave(clamp(progresso / 0.45, 0, 1));
+      const s = cobre + (painel - cobre) * encolhe;
+      const w = iw * s, h = ih * s;
       const desliza = suave(clamp((progresso - 0.5) / (PONTO_REVELA + 0.08 - 0.5), 0, 1));
       const x = L * (0.5 + 0.2 * desliza) - w / 2;
-      ctx.drawImage(img, x, 0, w, h);
-      // bordas do painel se dissolvem no preto
-      const borda = w * 0.32;
+      const y = (A - h) / 2;
+      ctx.drawImage(img, x, y, w, h);
+      // bordas do painel se dissolvem no preto (só aparecem conforme ele encolhe)
+      const borda = w * 0.32 * encolhe;
+      if (borda < 1) return;
       let g = ctx.createLinearGradient(x, 0, x + borda, 0);
       g.addColorStop(0, FUNDO); g.addColorStop(1, 'rgba(10,10,10,0)');
       ctx.fillStyle = g; ctx.fillRect(x - 1, 0, borda + 1, A);
