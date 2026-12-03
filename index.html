@@ -21,6 +21,7 @@
 </head>
 <body>
 
+  <canvas class="particulas" aria-hidden="true"></canvas>
   <div class="progresso" aria-hidden="true"><span id="barraProgresso"></span></div>
 
   <!-- CABEÇALHO -->
@@ -88,9 +89,9 @@
         </div>
 
         <ul class="hero__numeros hero-item" aria-label="Destaques">
-          <li><strong>4,9 <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>no Google em 303 avaliações</span></li>
-          <li><strong>10 anos</strong><span>de tatuagem e piercing</span></li>
-          <li><strong>13</strong><span>prêmios em convenções</span></li>
+          <li><strong><span data-conta="4,9">4,9</span> <span class="estrelas" aria-hidden="true">★★★★★</span></strong><span>no Google em <span data-conta="303">303</span> avaliações</span></li>
+          <li><strong><span><span data-conta="10">10</span> anos</span></strong><span>de tatuagem e piercing</span></li>
+          <li><strong><span data-conta="13">13</span></strong><span>prêmios em convenções</span></li>
         </ul>
       </div>
      </div>
@@ -236,7 +237,7 @@
           <!-- quadros e troféus -->
           <li class="sobre-item" data-em="0.33">
             <span class="sobre__num" aria-hidden="true">02</span>
-            <span class="sobre__rotulo">10 anos de estrada</span>
+            <span class="sobre__rotulo"><span data-conta="10">10</span> anos de estrada</span>
             <div class="sobre__corpo"><div>
               <p>Uma década de tatuagem e piercing unindo criatividade, técnica e tecnologia numa arte que fica bonita a vida toda.</p>
             </div></div>
@@ -290,7 +291,7 @@
             <div class="pessoa__info">
               <p class="pessoa__cargo">Tatuadora</p>
               <h3>Francianny Reis</h3>
-              <p>8 anos de cor, comics e animes. Premiada 12 vezes em convenções de alto nível.</p>
+              <p><span data-conta="8">8</span> anos de cor, comics e animes. Premiada <span data-conta="12">12</span> vezes em convenções de alto nível.</p>
               <div class="pessoa__links">
                 <a href="https://www.instagram.com/franciannyreis/" target="_blank" rel="noopener noreferrer">@franciannyreis</a>
                 <a href="https://wa.me/5562991757945?text=Ol%C3%A1%2C%20Francianny!%20Vim%20pelo%20site%20da%20TattooDoll." target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -303,7 +304,7 @@
             <div class="pessoa__info">
               <p class="pessoa__cargo">Body piercer e designer de sobrancelha</p>
               <h3>Jessy Fidelis</h3>
-              <p>Mais de 10 anos de perfuração com técnica e leveza. 1º lugar em Melhor Procedimento de Piercing no Goiás Tattoo Festival 2022.</p>
+              <p>Mais de <span data-conta="10">10</span> anos de perfuração com técnica e leveza. 1º lugar em Melhor Procedimento de Piercing no Goiás Tattoo Festival 2022.</p>
               <div class="pessoa__links">
                 <a href="https://www.instagram.com/jessy_tattoodoll/" target="_blank" rel="noopener noreferrer">@jessy_tattoodoll</a>
                 <a href="https://wa.me/556282198250?text=Ol%C3%A1%2C%20Jessy!%20Quero%20agendar%20um%20piercing." target="_blank" rel="noopener noreferrer">Agendar piercing</a>
@@ -392,7 +393,7 @@
             <h2 id="t-depo">Quem faz a primeira, <span class="vazado">volta.</span></h2>
           </div>
           <a class="nota-google" href="https://maps.app.goo.gl/dxoqon29VfqADGGv6" target="_blank" rel="noopener noreferrer" aria-label="Nota 4,9 em 303 avaliações no Google. Ver no Google Maps">
-            <span class="nota-google__num">4,9</span>
+            <span class="nota-google__num" data-conta="4,9">4,9</span>
             <span class="nota-google__lado">
               <span class="nota-google__estrelas" aria-hidden="true">★★★★★</span>
               <span class="nota-google__qtd"><b data-conta="303">303</b> avaliações no Google</span>

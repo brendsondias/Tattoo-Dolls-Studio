@@ -1055,3 +1055,7 @@ address { font-style: normal; color: var(--cinza); font-size: 15px; margin-botto
   .hero__dica { display: none; }
   .gota { display: none; }
 }
+
+/* brasas subindo pela página */
+.particulas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .particulas { display: none; } }

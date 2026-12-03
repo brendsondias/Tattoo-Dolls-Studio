@@ -148,18 +148,12 @@
         ctx.drawImage(img, (L - w) / 2, (A - h) / 2, w, h);
         return;
       }
-      // começo: o vídeo cobre a tela toda; descendo, encolhe até virar o painel
-      const cobre = Math.max(L / iw, A / ih), painel = A / ih;
-      const encolhe = suave(clamp(progresso / 0.45, 0, 1));
-      const s = cobre + (painel - cobre) * encolhe;
-      const w = iw * s, h = ih * s;
+      const h = A, w = iw * (A / ih);
       const desliza = suave(clamp((progresso - 0.5) / (PONTO_REVELA + 0.08 - 0.5), 0, 1));
       const x = L * (0.5 + 0.2 * desliza) - w / 2;
-      const y = (A - h) / 2;
-      ctx.drawImage(img, x, y, w, h);
-      // bordas do painel se dissolvem no preto (só aparecem conforme ele encolhe)
-      const borda = w * 0.32 * encolhe;
-      if (borda < 1) return;
+      ctx.drawImage(img, x, 0, w, h);
+      // bordas do painel se dissolvem no preto
+      const borda = w * 0.32;
       let g = ctx.createLinearGradient(x, 0, x + borda, 0);
       g.addColorStop(0, FUNDO); g.addColorStop(1, 'rgba(10,10,10,0)');
       ctx.fillStyle = g; ctx.fillRect(x - 1, 0, borda + 1, A);
@@ -893,24 +887,129 @@
       });
     });
   }
-  // nota do Google: o número sobe de 0 até 303 quando aparece
-  const conta = $('[data-conta]');
-  if (conta && 'IntersectionObserver' in window && !reduzido) {
-    const final = Number(conta.dataset.conta);
-    conta.textContent = '0';
-    const obsConta = new IntersectionObserver((ents) => {
-      if (!ents.some((e) => e.isIntersecting)) return;
-      obsConta.disconnect();
+  // ---------- Números sobem de 1 até o valor quando aparecem (e recomeçam ao sair) ----------
+  (() => {
+    const numeros = $$('[data-conta]');
+    if (!numeros.length || !('IntersectionObserver' in window) || reduzido) return;
+
+    // só conta quando o número está de fato visível (o hero e os balões do "Sobre" entram depois)
+    const liberado = (el) => {
+      const hero = el.closest('.hero');
+      if (hero && !hero.classList.contains('mostrar')) return false;
+      const balao = el.closest('.sobre-item');
+      if (balao && !balao.classList.contains('on')) return false;
+      return true;
+    };
+
+    const estado = numeros.map((el) => {
+      const txt = el.dataset.conta;
+      const casas = (txt.split(',')[1] || '').length;
+      const final = Number(txt.replace(',', '.'));
+      el.style.fontVariantNumeric = 'tabular-nums';
+      return { el, final, casas, naTela: false, contou: false, raf: 0 };
+    });
+    const escreve = (s, v) => { s.el.textContent = v.toFixed(s.casas).replace('.', ','); };
+    estado.forEach((s) => escreve(s, 1));
+
+    const conta = (s) => {
+      s.contou = true;
+      cancelAnimationFrame(s.raf);
+      const dur = s.final > 50 ? 1800 : 1300;
       const inicio = performance.now();
       const passo = (agora) => {
-        const t = Math.min(1, (agora - inicio) / 1600);
-        conta.textContent = String(Math.round(final * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) requestAnimationFrame(passo);
+        const t = Math.min(1, (agora - inicio) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        const v = 1 + (s.final - 1) * e;
+        escreve(s, s.casas ? Math.round(v * 10 ** s.casas) / 10 ** s.casas : Math.round(v));
+        if (t < 1) s.raf = requestAnimationFrame(passo);
       };
-      requestAnimationFrame(passo);
+      s.raf = requestAnimationFrame(passo);
+    };
+    const zera = (s) => { s.contou = false; cancelAnimationFrame(s.raf); escreve(s, 1); };
+
+    const confere = () => {
+      estado.forEach((s) => {
+        const pode = s.naTela && liberado(s.el);
+        if (pode && !s.contou) conta(s);
+        else if (!pode && s.contou) zera(s);
+      });
+    };
+
+    const obs = new IntersectionObserver((ents) => {
+      ents.forEach((e) => {
+        const s = estado.find((x) => x.el === e.target);
+        if (s) s.naTela = e.isIntersecting;
+      });
+      confere();
     }, { threshold: 0.6 });
-    obsConta.observe(conta);
-  }
+    estado.forEach((s) => obs.observe(s.el));
+
+    // o hero e os balões mudam de classe com a rolagem: confere de novo quando isso acontece
+    const mudou = new MutationObserver(confere);
+    $$('.hero, .sobre-item').forEach((el) => mudou.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  })();
+
+  // ---------- Partículas subindo pela página ----------
+  (() => {
+    const tela = $('.particulas');
+    if (!tela || reduzido) return;
+    const ctx = tela.getContext('2d');
+    let L = 0, A = 0, dpr = 1, lista = [], ultimoY = window.scrollY, empurra = 0, raf = 0;
+
+    const nova = (embaixo) => ({
+      x: Math.random() * L,
+      y: embaixo ? A + Math.random() * 40 : Math.random() * A,
+      r: 0.9 + Math.random() * 2.2,
+      vy: 0.25 + Math.random() * 0.7,
+      fase: Math.random() * Math.PI * 2,
+      onda: 0.3 + Math.random() * 0.8,
+      vida: 0.55 + Math.random() * 0.45,
+      cor: Math.random() < 0.7 ? '230,57,38' : '255,150,70',
+    });
+
+    const ajusta = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      L = window.innerWidth; A = window.innerHeight;
+      tela.width = L * dpr; tela.height = A * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const qtd = L < 760 ? 22 : 46;
+      while (lista.length < qtd) lista.push(nova(false));
+      lista.length = qtd;
+    };
+
+    const quadro = (agora) => {
+      // rolar a página dá um leve empurrão nas brasas
+      const y = window.scrollY;
+      empurra += (clamp(y - ultimoY, -60, 60) * 0.08 - empurra) * 0.1;
+      ultimoY = y;
+
+      ctx.clearRect(0, 0, L, A);
+      for (const p of lista) {
+        p.y -= p.vy + Math.max(0, empurra);
+        p.x += Math.sin(agora / 1000 * p.onda + p.fase) * 0.3;
+        if (p.y < -10) Object.assign(p, nova(true));
+        // some suavemente perto do topo e pisca de leve
+        const topo = clamp(p.y / (A * 0.35), 0, 1);
+        const brilho = p.vida * topo * (0.7 + 0.3 * Math.sin(agora / 300 + p.fase));
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0.25, `rgba(${p.cor},${brilho * 0.6})`);
+        g.addColorStop(0, `rgba(${p.cor},${brilho})`);
+        g.addColorStop(1, `rgba(${p.cor},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(quadro);
+    };
+
+    ajusta();
+    window.addEventListener('resize', ajusta);
+    raf = requestAnimationFrame(quadro);
+    // pausa quando a aba não está visível
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { ultimoY = window.scrollY; raf = requestAnimationFrame(quadro); }
+    });
+  })();
 
   // ---------- Ponteiro personalizado e luz ----------
   const cursor = $('.cursor');
