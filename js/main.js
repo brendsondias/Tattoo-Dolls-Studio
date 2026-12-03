@@ -972,7 +972,7 @@
       L = window.innerWidth; A = window.innerHeight;
       tela.width = L * dpr; tela.height = A * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const qtd = L < 760 ? 22 : 46;
+      const qtd = L < 760 ? 10 : 20;
       while (lista.length < qtd) lista.push(nova(false));
       lista.length = qtd;
     };
