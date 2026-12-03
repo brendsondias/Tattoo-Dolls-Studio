@@ -1032,7 +1032,7 @@
       rafCursor = Math.abs(mx - ax) + Math.abs(my - ay) > 0.2 ? requestAnimationFrame(seguir) : null;
     };
     const textoCursor = $('.cursor__texto', cursor);
-    const alvoLink = 'a, button, summary, .chip, label';
+    const alvoLink = 'a, button, summary, .chip, label, .estilo, .pessoa, .depo__card, .sobre__textos li, .vira';
     const alvoFoto = '.estilos__palco, .pessoa__foto, .estilo__det img';
     const alvoTexto = 'input, textarea, select';
 
