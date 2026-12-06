@@ -1,0 +1,11 @@
+Corpos 3D (feminino.glb e masculino.glb)
+
+Malha: "Human Base Meshes" (GEO-body_female_realistic e GEO-body_male_realistic), da Blender Studio
+https://www.blender.org/download/demo-files/  (Asset Bundles, Human Base Meshes v1.4.1)
+Licença: CC0 1.0 (domínio público), uso comercial liberado e sem necessidade de crédito.
+
+Esqueleto e pesos: esqueleto "game_engine" do MakeHuman (plugin MPFB 2), também CC0,
+encaixado no corpo e com os pesos transferidos no Blender.
+
+Para o site: escultura no nível 2, bicos dos peitos alisados, sem texturas,
+reduzidos e comprimidos com gltf-transform (meshopt).

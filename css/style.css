@@ -789,6 +789,8 @@ img { display: block; max-width: 100%; }
 .chip[aria-pressed="true"] .chip__marca .mais { stroke-dashoffset: 24; opacity: 0; }
 .chip[aria-pressed="true"] .chip__marca .certo { stroke-dashoffset: 0; opacity: 1; transition-delay: .12s; }
 .chips.tem-escolha .chip[aria-pressed="false"] { opacity: .5; }
+/* no local dá para marcar vários: os outros balões continuam bem visíveis */
+.chips[data-campo="local"].tem-escolha .chip[aria-pressed="false"] { opacity: .85; }
 .chips.tem-escolha .chip[aria-pressed="false"]:hover { opacity: 1; }
 /* faíscas ao escolher */
 .faisca {
@@ -1093,4 +1095,119 @@ address { font-style: normal; color: var(--cinza); font-size: 15px; margin-botto
 @media (max-width: 760px) {
   .sobre__mapa { height: 140px; }
 
+}
+
+/* =========================================================
+   Corpo 3D do orçamento
+   ========================================================= */
+.corpo3d-abrir {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; flex-basis: 100%; justify-content: center;
+  padding: 11px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--osso);
+  border: 1px dashed rgba(255, 59, 46, .7); background: linear-gradient(90deg, rgba(255, 59, 46, .16), rgba(255, 59, 46, .04));
+  transition: background .25s, border-color .25s, color .25s, opacity .3s, transform .35s cubic-bezier(.34, 1.6, .64, 1);
+}
+.corpo3d-abrir svg { color: var(--vermelho); flex: none; }
+.corpo3d-abrir:hover { border-style: solid; background: rgba(255, 59, 46, .22); }
+.corpo3d-abrir.marcado { border-style: solid; background: var(--vermelho); color: var(--preto); }
+.corpo3d-abrir.marcado svg { color: var(--preto); }
+.corpo3d-abrir.carregando { opacity: .6; pointer-events: none; }
+.corpo3d-abrir.falhou { border-color: var(--linha-forte); color: var(--cinza); background: none; pointer-events: none; }
+
+.c3d {
+  position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px;
+  opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility 0s .35s;
+}
+.c3d.aberto { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+.c3d__fundo { position: absolute; inset: 0; background: rgba(5, 5, 5, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.c3d__caixa {
+  position: relative; width: min(1000px, 100%); height: min(680px, calc(100svh - 40px));
+  display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr; gap: 0 22px;
+  padding: 22px; border-radius: 24px; background: var(--carvao); border: 1px solid var(--linha);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .9);
+  transform: translateY(24px) scale(.97); transition: transform .45s var(--ease);
+}
+.c3d.aberto .c3d__caixa { transform: none; }
+.c3d__topo { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.c3d__kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--vermelho); margin-bottom: 4px; }
+.c3d__topo h3 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 4vw, 40px); line-height: 1; }
+.c3d__x { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(236, 232, 225, .08); flex: none; transition: background .2s; }
+.c3d__x:hover { background: rgba(236, 232, 225, .18); }
+
+.c3d__palco {
+  position: relative; min-height: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--linha);
+  background: radial-gradient(60% 55% at 50% 45%, rgba(255, 59, 46, .1), transparent 70%), #0d0d0d;
+}
+.c3d__palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.c3d__palco canvas:active { cursor: grabbing; }
+.c3d__vista {
+  position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px; pointer-events: none;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(10, 10, 10, .7); border: 1px solid var(--linha); color: var(--osso-suave);
+}
+.c3d__ctrl { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.c3d__ctrl button, .c3d__zoom {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; border-radius: 999px; font-size: 14px;
+  background: rgba(10, 10, 10, .7); border: 1px solid var(--linha-forte); color: var(--osso);
+}
+.c3d__ctrl > button { padding: 0 14px; }
+.c3d__zoom { overflow: hidden; }
+.c3d__zoom button { border: 0; border-radius: 0; height: 100%; width: 38px; justify-content: center; font-size: 18px; background: none; }
+.c3d__zoom button + button { border-left: 1px solid var(--linha-forte); }
+.c3d__ctrl button:hover { background: rgba(236, 232, 225, .12); }
+.c3d__dica {
+  position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; pointer-events: none;
+  font-size: 13px; color: var(--cinza);
+}
+.c3d__status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cinza); font-size: 14px; }
+.c3d__rotulo {
+  position: absolute; top: 0; left: 0; pointer-events: none; white-space: nowrap;
+  padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  background: var(--osso); color: var(--preto); opacity: 0; transition: opacity .15s;
+}
+.c3d__rotulo.on { opacity: 1; }
+
+.c3d__lado { display: flex; flex-direction: column; min-height: 0; }
+.c3d__rotulo-lista { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); margin-bottom: 12px; }
+.c3d__lista { list-style: none; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; overflow: auto; flex: 1; min-height: 0; }
+.c3d__lista li {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 8px 7px 14px; border-radius: 999px; height: max-content;
+  background: rgba(255, 59, 46, .14); border: 1px solid rgba(255, 59, 46, .55); font-size: 14px;
+}
+.c3d__lista li.novo { animation: c3dEntra .45s cubic-bezier(.34, 1.6, .64, 1); }
+.c3d__lista button { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: var(--osso-suave); }
+.c3d__lista button:hover { background: rgba(236, 232, 225, .15); }
+.c3d__vazio { color: var(--cinza); font-size: 15px; line-height: 1.5; flex: 1; }
+.c3d__vazio[hidden] { display: none; }
+.c3d__acoes { display: flex; gap: 10px; margin-top: 16px; }
+.c3d__limpar { padding: 0 18px; border-radius: 999px; border: 1px solid var(--linha-forte); color: var(--osso-suave); font-size: 15px; }
+.c3d__limpar:hover { background: rgba(236, 232, 225, .08); }
+.c3d__ok { flex: 1; justify-content: center; padding: 15px 18px; font-size: 15px; }
+.c3d__ok:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
+@keyframes c3dEntra { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 760px) {
+  .c3d { padding: 0; place-items: stretch; }
+  .c3d__caixa {
+    width: 100%; height: 100svh; border-radius: 0; border: 0; padding: 14px;
+    grid-template-columns: 1fr; grid-template-rows: auto 1fr auto;
+  }
+  .c3d__topo { margin-bottom: 10px; }
+  .c3d__lado { margin-top: 12px; }
+  .c3d__lista { flex: none; max-height: 84px; }
+  .c3d__vazio { flex: none; font-size: 14px; }
+  .c3d__acoes { margin-top: 10px; }
+  .c3d__dica { font-size: 12px; padding: 0 12px; }
+}
+html.cursor-ativo .c3d__palco canvas { cursor: none; }
+.c3d__status[hidden] { display: none; }
+.c3d__modelo {
+  position: absolute; top: 12px; left: 12px; display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(10, 10, 10, .7); border: 1px solid var(--linha-forte);
+}
+.c3d__modelo button { padding: 7px 14px; border-radius: 999px; font-size: 13px; color: var(--cinza); transition: background .25s, color .25s; }
+.c3d__modelo button[aria-pressed="true"] { background: var(--vermelho); color: var(--preto); font-weight: 600; }
+.c3d__vista { top: 60px; }
+@media (max-width: 760px) {
+  .c3d__modelo button { padding: 7px 11px; font-size: 12px; }
+  .c3d__ctrl > button { padding: 0 11px; }
 }

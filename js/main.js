@@ -361,7 +361,7 @@
     const form = $('#formOrc', secao);
     // ordem de entrada: cartão, progresso, e em cada campo o título e depois os balões
     const fila = [form, $('.orc__progresso', form)];
-    $$('fieldset', form).forEach((f) => { fila.push($('legend', f)); $$('.chip', f).forEach((c) => fila.push(c)); });
+    $$('fieldset', form).forEach((f) => { fila.push($('legend', f)); $$('.chip, .corpo3d-abrir', f).forEach((c) => fila.push(c)); });
     fila.push($('.orc__preview', form), $('#btnEnviarOrc', form), $('.orc__nota', form));
     const itens = fila.filter(Boolean);
     itens.forEach((el, i) => { el.classList.add('orc-item'); el.dataset.em = (INICIO + (FIM - INICIO) * (i / Math.max(1, itens.length - 1))).toFixed(4); });
@@ -719,8 +719,7 @@
   const montarMensagem = () => {
     let msg = 'Olá, TattooDoll! Quero orçar uma tattoo';
     if (escolha.estilo) msg += escolha.estilo === 'Ainda não sei' ? ' (ainda não sei o estilo)' : ` no estilo ${escolha.estilo.toLowerCase()}`;
-    const artigos = { 'Braço': 'no', 'Antebraço': 'no', 'Perna': 'na', 'Costas': 'nas', 'Costela': 'na', 'Mão': 'na' };
-    if (artigos[escolha.local]) msg += ` ${artigos[escolha.local]} ${escolha.local.toLowerCase()}`;
+    if (escolha.local) msg += ` ${escolha.local}`; // o local já vem pronto com "no/na" (balões ou corpo 3D)
     msg += '.';
     if (escolha.tamanho) {
       const m = escolha.tamanho.match(/^(\S+) \((.+)\)$/);
@@ -791,7 +790,61 @@
     $('.chip__onda', chip).appendChild(i);
     i.addEventListener('animationend', () => tirar(i));
   };
-  const marcaSvg = '<span class="chip__marca" aria-hidden="true"><svg viewBox="0 0 10 10"><path class="mais" d="M5 0v10M0 5h10"/><path class="certo" d="M0.5 5.3l3 3L9.5 1.8"/></svg></span>';
+  // ---------- Corpo 3D (abre numa janela; o código só baixa quando a pessoa clica) ----------
+  const btnCorpo = $('#abrirCorpo3d');
+  let locais3D = [];
+  const textoBtnCorpo = () => {
+    const t = btnCorpo && $('.corpo3d-abrir__txt', btnCorpo);
+    if (!t) return;
+    t.textContent = locais3D.length
+      ? (locais3D.length === 1 ? locais3D[0] : `${locais3D.length} locais no corpo`) + ' · editar'
+      : 'Marcar no corpo 3D';
+    btnCorpo.classList.toggle('marcado', locais3D.length > 0);
+  };
+  function limparCorpo3D() {
+    if (!locais3D.length) return;
+    locais3D = [];
+    textoBtnCorpo();
+  }
+  if (btnCorpo) {
+    const scriptMain = document.querySelector('script[src*="main.js"]');
+    const urlCorpo = new URL('corpo3d.js', scriptMain ? scriptMain.src : location.href).href;
+    btnCorpo.addEventListener('click', () => {
+      btnCorpo.classList.add('carregando');
+      import(urlCorpo).then(({ abrirCorpo3D, fraseLocais }) => {
+        btnCorpo.classList.remove('carregando');
+        abrirCorpo3D({
+          selecionados: locais3D,
+          aoConfirmar: (lista) => {
+            const grupo = btnCorpo.closest('.chips');
+            $$('.chip', grupo).forEach((c) => c.setAttribute('aria-pressed', 'false'));
+            locaisChips = [];
+            locais3D = lista;
+            escolha.local = lista.length ? fraseLocais(lista) : '';
+            grupo.classList.toggle('tem-escolha', lista.length > 0);
+            grupo.closest('fieldset').classList.toggle('feito', lista.length > 0);
+            textoBtnCorpo();
+            atualizarOrc(escolha.local);
+          },
+        });
+      }).catch(() => {
+        // sem internet ou navegador antigo: as opções em balão continuam funcionando
+        btnCorpo.classList.remove('carregando');
+        btnCorpo.classList.add('falhou');
+        $('.corpo3d-abrir__txt', btnCorpo).textContent = 'Corpo 3D indisponível, use as opções';
+      });
+    });
+  }
+
+  // locais pelos balões: dá para marcar vários; viram uma frase só ("no braço, na perna e nas costas")
+  const ARTIGO_LOCAL = { 'Braço': 'no', 'Antebraço': 'no', 'Perna': 'na', 'Costas': 'nas', 'Costela': 'na', 'Mão': 'na' };
+  const fraseChips = (lista) => {
+    const partes = lista.map((v) => (ARTIGO_LOCAL[v] ? `${ARTIGO_LOCAL[v]} ${v.toLowerCase()}` : 'em outro local'));
+    return partes.length > 1 ? partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1] : partes[0] || '';
+  };
+  let locaisChips = [];
+
+  const marcaSvg ='<span class="chip__marca" aria-hidden="true"><svg viewBox="0 0 10 10"><path class="mais" d="M5 0v10M0 5h10"/><path class="certo" d="M0.5 5.3l3 3L9.5 1.8"/></svg></span>';
   let ordem = 0;
   $$('.chips').forEach((grupo) => {
     const campo = grupo.dataset.campo;
@@ -804,11 +857,20 @@
       chip.style.setProperty('--i', ordem++);
       chip.addEventListener('click', (e) => {
         const jaAtivo = chip.getAttribute('aria-pressed') === 'true';
-        chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
-        chip.setAttribute('aria-pressed', String(!jaAtivo));
-        escolha[campo] = jaAtivo ? '' : valor;
-        grupo.classList.toggle('tem-escolha', !jaAtivo);
-        grupo.closest('fieldset').classList.toggle('feito', !jaAtivo);
+        if (campo === 'local') {
+          // vários de uma vez: cada clique liga ou desliga só esse balão
+          if (locais3D.length) { limparCorpo3D(); locaisChips = []; }
+          locaisChips = jaAtivo ? locaisChips.filter((v) => v !== valor) : [...locaisChips, valor];
+          chip.setAttribute('aria-pressed', String(!jaAtivo));
+          escolha.local = fraseChips(locaisChips);
+        } else {
+          chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          chip.setAttribute('aria-pressed', String(!jaAtivo));
+          escolha[campo] = jaAtivo ? '' : valor;
+        }
+        const temAlgo = Boolean(escolha[campo]);
+        grupo.classList.toggle('tem-escolha', temAlgo);
+        grupo.closest('fieldset').classList.toggle('feito', temAlgo);
         const r = chip.getBoundingClientRect();
         const x = e.clientX || r.left + r.width / 2;
         const y = e.clientY || r.top + r.height / 2;
@@ -820,7 +882,7 @@
             { duration: 420, easing: 'cubic-bezier(.34,1.6,.64,1)' }
           );
         }
-        atualizarOrc(jaAtivo ? '' : valor);
+        atualizarOrc(jaAtivo ? '' : escolha[campo]);
       });
     });
   });

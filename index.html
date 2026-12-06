@@ -18,6 +18,8 @@
   <link rel="preload" as="image" href="assets/video-frames/frame_0001.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <!-- endereço do Three.js, usado só pelo corpo 3D do orçamento (carrega quando a pessoa abre) -->
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 
@@ -537,6 +539,10 @@
           <fieldset>
             <legend><span>2</span>Local do corpo</legend>
             <div class="chips" data-campo="local">
+              <button type="button" class="corpo3d-abrir" id="abrirCorpo3d">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M8 8h8l-1 6h-6zM9.5 14 9 22M14.5 14l.5 8M8 8l-3 6M16 8l3 6"/></svg>
+                <span class="corpo3d-abrir__txt">Marcar no corpo 3D</span>
+              </button>
               <button type="button" class="chip">Braço</button>
               <button type="button" class="chip">Antebraço</button>
               <button type="button" class="chip">Perna</button>
