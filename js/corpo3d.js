@@ -385,9 +385,11 @@ function criar() {
     const gT = (i) => (wT[i] - 0.5) * PORTA;
     const meio = (t0, t1, f0, f1, extra) => (i) => min(gT(i), faixa(tT[i], t0, t1, hT), faixa(fT[i], f0 * GRAU, f1 * GRAU, R_T), extra ? extra(i) : 1);
     // frente do tronco em faixas que dão a volta pelos lados até as costas
-    add('Peito', meio(0.64, 1.6, -90, 110, (i) => xOmbro * 0.62 - xT[i]));
-    add('Costelas', meio(0.38, 0.64, -90, 110));
-    add('Abdômen', meio(0.0, 0.38, -90, 110));
+    // o peito vai até embaixo dos seios e, abaixo do ombro, até a lateral: o seio fica inteiro no Peito
+    // (mas para antes da pele que já acompanha o braço, para não subir no bíceps perto da axila)
+    add('Peito', meio(0.5, 1.6, -90, 110, (i) => min(Math.max(xOmbro * 0.62 - xT[i], (0.86 - tT[i]) * hT), (0.08 - wB[i]) * PORTA, xOmbro * 0.97 - xT[i])));
+    add('Costelas', meio(0.3, 0.5, -90, 110));
+    add('Abdômen', meio(0.0, 0.3, -90, 110));
     add('Virilha', meio(-1, 0.0, -90, 70));
     add('Costas (parte de cima)', meio(0.5, 1.6, 110, 270, (i) => xOmbro * 0.62 - xT[i] + 0.02));
     add('Costas (parte de baixo)', meio(0.14, 0.5, 110, 270));
@@ -401,6 +403,7 @@ function criar() {
       const f = locais.get(nome);
       for (let i = 0; i < N; i++) S[k * N + i] = f(i);
     });
+
     return { nomes, S, N };
   };
 

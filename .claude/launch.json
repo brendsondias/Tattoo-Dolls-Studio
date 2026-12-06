@@ -6,6 +6,12 @@
       "runtimeExecutable": "powershell",
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude\\servidor.ps1"],
       "port": 5500
+    },
+    {
+      "name": "nanquim",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".claude\\servidor.ps1", "-Raiz", "D:\\projeto\\templads\\tattoo\\Nanquim Studio — Estúdio de tatuagem\\Estudio de Tatuagem Nanquim Studio", "-Porta", "5501"],
+      "port": 5501
     }
   ]
 }

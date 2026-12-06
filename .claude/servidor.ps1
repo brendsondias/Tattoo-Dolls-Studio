@@ -1,4 +1,5 @@
-param([string]$Raiz = 'D:\projeto\tattoodollstudio', [int]$Porta = 5500)
+param([string]$Raiz = '', [int]$Porta = 5500)
+if (-not $Raiz) { $Raiz = Split-Path $PSScriptRoot -Parent }
 $tipos = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.js'='text/javascript; charset=utf-8';
   '.png'='image/png'; '.jpg'='image/jpeg'; '.webp'='image/webp'; '.svg'='image/svg+xml'; '.mp4'='video/mp4'; '.json'='application/json' }
 $l = New-Object System.Net.HttpListener
