@@ -372,7 +372,8 @@
     let conjunto = deitada() ? 'd' : 'm';
     let quadros = [], geracao = 0, comecou = false;
     let L = 0, A = 0, secTopo = 0, secH = 0, palcoH = 0;
-    let alvo = 0, atual = 0, raf = null, ultimo = -1, precisa = true;
+    let alvo = 0, atual = 0, raf = null, ultimo = -1, precisa = true, montado = false;
+    let minTopo = 0, topoPalco = -1e6, yAntes = window.scrollY;
 
     const endereco = (i) => `${pasta}/${conjunto}/frame_${String(i + 1).padStart(4, '0')}.jpg`;
     const pronto = (i) => quadros[i] && quadros[i].pronto;
@@ -448,17 +449,27 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.imageSmoothingQuality = 'high';
         precisa = true;
-        // palco mais alto que a tela (celular): rola até o fim dele e só então fixa
-        palco.style.top = Math.min(0, M.vh - palcoH) + 'px';
+        // palco mais alto que a tela (celular): descendo, fixa mostrando o fim dele; subindo, volta a mostrar o começo
+        minTopo = Math.min(0, M.vh - palcoH);
+        topoPalco = clamp(topoPalco, minTopo, 0);
+        palco.style.top = topoPalco + 'px';
       },
       depois() { secTopo = secao.getBoundingClientRect().top + window.scrollY; secH = secao.offsetHeight; }
     });
     aoRolarLista.push((y) => {
       const p = clamp((y - secTopo) / Math.max(1, secH - M.vh), 0, 1);
       alvo = p * (total - 1);
-      todos.forEach((el, i) => el.classList.toggle('on', reduzido || p >= limiares[i]));
+      if (minTopo < 0) {
+        const novo = clamp(topoPalco - (y - yAntes), minTopo, 0);
+        if (novo !== topoPalco) { topoPalco = novo; palco.style.top = novo + 'px'; }
+      }
+      yAntes = y;
+      // depois de montado, o formulário fica inteiro ao voltar a página; só desmonta quando sai pelo topo da seção
+      if (p >= FIM) montado = true;
+      else if (p <= 0) montado = false;
+      todos.forEach((el, i) => el.classList.toggle('on', reduzido || montado || p >= limiares[i]));
       // tela estreita: título e formulário dividem o mesmo lugar; o título sai quando os balões chegam
-      if (estreita.matches && !reduzido) todos[0].classList.toggle('on', p < INICIO - 0.01);
+      if (estreita.matches && !reduzido) todos[0].classList.toggle('on', !montado && p < INICIO - 0.01);
       agendar();
     });
     // botões "Orçar tattoo" e menu: param já com o formulário montado, não no começo do vídeo
